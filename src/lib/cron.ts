@@ -2,8 +2,15 @@ function parseCronField(field: string, min: number, max: number): Set<number> {
   const values = new Set<number>();
   const parts = field.split(',');
   for (const part of parts) {
-    const [rangePart, stepStr] = part.split('/');
-    const step = stepStr ? Number(stepStr) : 1;
+    const slashParts = part.split('/');
+    if (slashParts.length > 2) {
+      throw new Error(`Invalid step in "${field}"`);
+    }
+    const [rangePart, stepStr] = slashParts;
+    if (stepStr !== undefined && stepStr === '') {
+      throw new Error(`Invalid step in "${field}"`);
+    }
+    const step = stepStr !== undefined ? Number(stepStr) : 1;
     if (!Number.isInteger(step) || step <= 0) {
       throw new Error(`Invalid step in "${field}"`);
     }
