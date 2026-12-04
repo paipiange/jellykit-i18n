@@ -272,4 +272,16 @@ export const zhCN: LocaleMessages = {
       description: '输入任意数值同步显示同类别所有单位换算结果，涵盖二进制/十进制存储单位与前端 px/rem/pt。',
     },
   },
+  cronTool: {
+      "exprLabel": "5 段 Cron 表达式（分 时 日 月 周）",
+      "humanSummary": "规则解读",
+      "nextRuns": "未来 10 次触发时间（本地时区）",
+      "presets": {
+          "every5Min": "每 5 分钟",
+          "hourly": "每小时整点",
+          "weekdays9": "工作日 09:00",
+          "sundays230": "每周日 02:30",
+          "monthly1st": "每月 1 日零点"
+      }
+  },
 };

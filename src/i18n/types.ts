@@ -109,4 +109,16 @@ export interface LocaleMessages {
   };
   categories: Record<CategoryId, CategoryLocaleText>;
   tools: Record<string, ToolLocaleText>;
+  cronTool: {
+    exprLabel: string;
+    humanSummary: string;
+    nextRuns: string;
+    presets: {
+      every5Min: string;
+      hourly: string;
+      weekdays9: string;
+      sundays230: string;
+      monthly1st: string;
+    };
+  };
 }

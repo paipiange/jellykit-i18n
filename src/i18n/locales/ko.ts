@@ -272,4 +272,16 @@ export const ko: LocaleMessages = {
       description: '숫자를 입력하면 같은 분류의 모든 단위(B~TB, px/rem/pt 등) 환산 결과를 즉시 표시합니다.',
     },
   },
+  cronTool: {
+      "exprLabel": "5필드 Cron 표현식 (분 시 일 월 요일)",
+      "humanSummary": "사람이 읽을 수 있는 요약",
+      "nextRuns": "다음 10회 실행 시간 (로컬)",
+      "presets": {
+          "every5Min": "5분마다",
+          "hourly": "매시간 정각",
+          "weekdays9": "평일 09:00",
+          "sundays230": "매주 일요일 02:30",
+          "monthly1st": "매월 1일 00:00"
+      }
+  },
 };
