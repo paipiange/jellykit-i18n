@@ -272,4 +272,16 @@ export const en: LocaleMessages = {
       description: 'Type any number to view synchronized conversions across binary/decimal storage, metric/imperial, temperature, and CSS units.',
     },
   },
+  cronTool: {
+      "exprLabel": "5-Field Cron Expression (min hour dom month dow)",
+      "humanSummary": "Human Summary",
+      "nextRuns": "Next 10 Trigger Times (Local)",
+      "presets": {
+          "every5Min": "Every 5 min",
+          "hourly": "Hourly",
+          "weekdays9": "Weekdays 09:00",
+          "sundays230": "Sundays 02:30",
+          "monthly1st": "Monthly 1st 00:00"
+      }
+  },
 };

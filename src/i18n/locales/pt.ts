@@ -272,4 +272,16 @@ export const pt: LocaleMessages = {
       description: 'Digite qualquer número para visualizar todas as conversões sincronizadas da mesma categoria.',
     },
   },
+  cronTool: {
+      "exprLabel": "Expressão Cron de 5 campos (min hora dia mês sem)",
+      "humanSummary": "Resumo legível",
+      "nextRuns": "Próximas 10 execuções (hora local)",
+      "presets": {
+          "every5Min": "A cada 5 min",
+          "hourly": "De hora em hora",
+          "weekdays9": "Dias úteis 09:00",
+          "sundays230": "Domingos 02:30",
+          "monthly1st": "Dia 1 do mês 00:00"
+      }
+  },
 };

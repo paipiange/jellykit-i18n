@@ -272,4 +272,16 @@ export const ja: LocaleMessages = {
       description: '数値を入力するだけで同カテゴリー内の全単位（B〜TB、px/rem/pt 等）を同時に変換表示します。',
     },
   },
+  cronTool: {
+      "exprLabel": "5 フィールド Cron 式（分 時 日 月 曜日）",
+      "humanSummary": "人間が読める要約",
+      "nextRuns": "次の 10 回の実行時刻（ローカル）",
+      "presets": {
+          "every5Min": "5分ごと",
+          "hourly": "毎時0分",
+          "weekdays9": "平日 09:00",
+          "sundays230": "毎週日曜 02:30",
+          "monthly1st": "毎月1日 00:00"
+      }
+  },
 };

@@ -272,4 +272,16 @@ export const vi: LocaleMessages = {
       description: 'Nhập một giá trị bất kỳ để xem ngay kết quả quy đổi đồng bộ sang toàn bộ đơn vị cùng nhóm.',
     },
   },
+  cronTool: {
+      "exprLabel": "Biểu thức Cron 5 trường (phút giờ ngày tháng thứ)",
+      "humanSummary": "Tóm tắt dễ hiểu",
+      "nextRuns": "10 lần chạy tiếp theo (Giờ địa phương)",
+      "presets": {
+          "every5Min": "Mỗi 5 phút",
+          "hourly": "Mỗi giờ",
+          "weekdays9": "Ngày làm việc 09:00",
+          "sundays230": "Chủ nhật 02:30",
+          "monthly1st": "Ngày 1 hàng tháng 00:00"
+      }
+  },
 };
