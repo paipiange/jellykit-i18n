@@ -136,6 +136,8 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     const runs = getNextCronRuns('*/15 * * * *', 4, new Date('2026-01-01T00:00:00Z'));
     expect(runs).toHaveLength(4);
     expect(runs[0].getMinutes()).toBe(15);
+    expect(() => parseCronExpression('*/ * * * *')).toThrow();
+    expect(() => parseCronExpression('1/2/3 * * * *')).toThrow();
   });
 
   it('computes line diffs, text stats, markdown, page ranges and magic headers', () => {
