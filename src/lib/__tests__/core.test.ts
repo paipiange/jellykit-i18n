@@ -136,6 +136,9 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     const runs = getNextCronRuns('*/15 * * * *', 4, new Date('2026-01-01T00:00:00Z'));
     expect(runs).toHaveLength(4);
     expect(runs[0].getMinutes()).toBe(15);
+    const step1Runs = getNextCronRuns('0 0 */1 * 1', 2, new Date('2026-01-01T00:00:00Z'));
+    const starRuns = getNextCronRuns('0 0 * * 1', 2, new Date('2026-01-01T00:00:00Z'));
+    expect(step1Runs.map((d) => d.getTime())).toEqual(starRuns.map((d) => d.getTime()));
   });
 
   it('computes line diffs, text stats, markdown, page ranges and magic headers', () => {

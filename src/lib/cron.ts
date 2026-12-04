@@ -63,8 +63,8 @@ export function parseCronExpression(expr: string): ParsedCron {
     daysOfMonth,
     months,
     daysOfWeek,
-    domWildcard: domF === '*',
-    dowWildcard: dowF === '*',
+    domWildcard: domF === '*' || domF === '*/1',
+    dowWildcard: dowF === '*' || dowF === '*/1',
   };
 }
 
