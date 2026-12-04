@@ -16,6 +16,7 @@ import { getNextCronRuns, parseCronExpression } from '../cron';
 import { parsePageRanges } from '../format';
 import { detectFileSignature, formatHexDump } from '../magic-bytes';
 import { analyzeText, computeLineDiff, markdownToHtml } from '../text-diff';
+import { filterTools } from '../search';
 import { LOCALES, SUPPORTED_LOCALES } from '../../i18n';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
@@ -99,6 +100,16 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     expect(Math.abs(back.g - rgb.g)).toBeLessThanOrEqual(2);
     expect(Math.abs(back.b - rgb.b)).toBeLessThanOrEqual(2);
     expect(contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 })).toBe(21);
+  });
+
+  it('searches tools accent-insensitively across locales', () => {
+    const ids = (q: string) => filterTools(TOOLS, q).map((t) => t.id);
+    // "diferencas" (unaccented) must match the pt "diferenças" diff tool.
+    expect(ids('diferencas')).toContain('diff-checker');
+    expect(ids('Diferenças')).toContain('diff-checker');
+    // Chinese keyword still works.
+    expect(ids('差异')).toContain('diff-checker');
+    expect(ids('no-such-tool-xyz')).toHaveLength(0);
   });
 
   it('has complete translations across all 8 locales for every category and tool', () => {
