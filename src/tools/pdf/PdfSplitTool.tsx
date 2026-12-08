@@ -50,14 +50,14 @@ export default function PdfSplitTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone accept="application/pdf,.pdf" onFiles={handleFile} />
 
       {file && (
         <div className="jk-card-flat space-y-4 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-sm font-bold">{file.name}</div>
+              <div className="break-all text-sm font-bold">{file.name}</div>
               <div className="font-mono text-xs text-[var(--ink-3)]">
                 {pageCount} {pick('页', 'pages')} · {formatBytes(file.size)}
               </div>
@@ -71,13 +71,15 @@ export default function PdfSplitTool() {
             </label>
             <input
               type="text"
+              dir="ltr"
+              aria-label={pick('提取页码范围（例如 1-3, 5, 8-10）', 'Page ranges (e.g. 1-3, 5, 8-10)')}
               value={rangeExpr}
               onChange={(e) => setRangeExpr(e.target.value)}
               className="jk-input font-mono"
             />
           </div>
 
-          {error && <div className="text-xs font-bold text-[var(--danger)]">{error}</div>}
+          {error && <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">{error}</div>}
 
           <button type="button" onClick={extractPages} disabled={busy} className="jk-btn jk-btn-primary">
             <Download className="size-4" />

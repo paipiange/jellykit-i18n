@@ -38,16 +38,16 @@ export default function ImageBase64Tool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone
         accept="image/*"
         onFiles={handleFiles}
         hint={pick('拖入图片生成 Base64，或在下方直接粘贴 Base64 还原图片', 'Drop an image to encode, or paste Base64 below to decode & preview')}
       />
 
-      {metaInfo && <div className="jk-badge">{metaInfo}</div>}
+      {metaInfo && <div className="jk-badge max-w-full whitespace-normal break-all">{metaInfo}</div>}
 
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label className="jk-label">Base64 / Data URL</label>
           <div className="flex flex-wrap gap-2">
@@ -67,6 +67,8 @@ export default function ImageBase64Tool() {
         </div>
         <textarea
           rows={6}
+          dir="ltr"
+          aria-label="Base64 / Data URL"
           value={dataUrl}
           onChange={(e) => setDataUrl(e.target.value)}
           placeholder="data:image/png;base64,iVBORw0KGgo..."
@@ -75,11 +77,11 @@ export default function ImageBase64Tool() {
       </div>
 
       {normalizedPreview && (
-        <div className="jk-card-flat flex flex-col items-center gap-3 bg-[var(--paper-2)] p-4">
+        <div className="jk-panel flex min-w-0 flex-col items-center gap-3 bg-[var(--paper-2)] p-4">
           <img
             src={normalizedPreview}
             alt="preview"
-            className="max-h-72 max-w-full rounded border-2 border-[var(--ink)] object-contain"
+            className="jk-media max-h-72 max-w-full object-contain"
           />
           <button type="button" onClick={downloadImage} className="jk-btn jk-btn-primary">
             <Download className="size-4" />

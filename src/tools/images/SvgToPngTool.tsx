@@ -43,8 +43,8 @@ export default function SvgToPngTool() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <div className="space-y-3">
+    <div className="grid min-w-0 gap-5 lg:grid-cols-2">
+      <div className="min-w-0 space-y-3">
         <div className="flex items-center justify-between">
           <label className="jk-label">{pick('SVG 源码', 'SVG Source')}</label>
           <button type="button" onClick={() => setSvgCode(SAMPLE_SVG)} className="jk-btn text-xs">
@@ -53,6 +53,8 @@ export default function SvgToPngTool() {
         </div>
         <textarea
           rows={12}
+          dir="ltr"
+          aria-label={pick('SVG 源码', 'SVG Source')}
           value={svgCode}
           onChange={(e) => setSvgCode(e.target.value)}
           className="jk-textarea"
@@ -60,7 +62,7 @@ export default function SvgToPngTool() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="jk-label mb-1 block">{pick('导出尺寸 (px)', 'Export Size (px)')}</label>
-            <select value={size} onChange={(e) => setSize(Number(e.target.value))} className="jk-select">
+            <select dir="ltr" aria-label={pick('导出尺寸 (px)', 'Export Size (px)')} value={size} onChange={(e) => setSize(Number(e.target.value))} className="jk-select">
               <option value={256}>256 × 256</option>
               <option value={512}>512 × 512</option>
               <option value={1024}>1024 × 1024</option>
@@ -69,25 +71,25 @@ export default function SvgToPngTool() {
           </div>
           <div>
             <label className="jk-label mb-1 block">{pick('背景色', 'Background')}</label>
-            <select value={bg} onChange={(e) => setBg(e.target.value as typeof bg)} className="jk-select">
+            <select aria-label={pick('背景色', 'Background')} value={bg} onChange={(e) => setBg(e.target.value as typeof bg)} className="jk-select">
               <option value="transparent">{pick('透明', 'Transparent')}</option>
               <option value="#ffffff">{pick('纯白', 'White')}</option>
               <option value="#111111">{pick('纯黑', 'Black')}</option>
             </select>
           </div>
         </div>
-        {error && <div className="text-xs font-bold text-[var(--danger)]">{error}</div>}
+        {error && <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">{error}</div>}
         <button type="button" onClick={exportPng} className="jk-btn jk-btn-primary w-full">
           <Download className="size-4" />
           <span>{pick(`导出 ${size}px PNG`, `Export ${size}px PNG`)}</span>
         </button>
       </div>
 
-      <div className="jk-card-flat flex min-h-72 flex-col items-center justify-center bg-[var(--paper-2)] p-6">
+      <div className="jk-panel flex min-h-72 min-w-0 flex-col items-center justify-center bg-[var(--paper-2)] p-6">
         <img
           src={svgDataUrl}
           alt="SVG preview"
-          className="max-h-72 max-w-full rounded border-2 border-[var(--ink)] object-contain p-2"
+          className="jk-media max-h-72 max-w-full object-contain p-2"
           style={{ background: bg === 'transparent' ? 'repeating-conic-gradient(#d8d2c6 0% 25%, #fffdf8 0% 50%) 50% / 16px 16px' : bg }}
         />
       </div>

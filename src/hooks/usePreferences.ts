@@ -37,7 +37,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#101010' : '#f4f0e8');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#181b17' : '#f4f0e8');
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {

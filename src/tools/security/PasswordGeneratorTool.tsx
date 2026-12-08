@@ -48,7 +48,7 @@ export default function PasswordGeneratorTool() {
         : { label: pick('中等', 'Moderate'), color: 'var(--warning)' };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="jk-label mb-1 block">
@@ -58,6 +58,7 @@ export default function PasswordGeneratorTool() {
             type="range"
             min={8}
             max={64}
+            aria-label={pick('密码长度', 'Length')}
             value={opts.length}
             onChange={(e) => updateOpt('length', Number(e.target.value))}
             className="w-full"
@@ -71,6 +72,7 @@ export default function PasswordGeneratorTool() {
             type="range"
             min={1}
             max={20}
+            aria-label={pick('生成数量', 'Batch Count')}
             value={count}
             onChange={(e) => {
               const n = Number(e.target.value);
@@ -110,7 +112,7 @@ export default function PasswordGeneratorTool() {
           </span>
           <span className="font-mono text-xs text-[var(--ink-3)]">{entropy} bits entropy</span>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => regenerate()} className="jk-btn jk-btn-primary text-xs">
             <RefreshCw className="size-3.5" />
             <span>{pick('重新生成', 'Regenerate')}</span>
@@ -123,10 +125,10 @@ export default function PasswordGeneratorTool() {
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         {results.map((r, idx) => (
           <div key={idx} className="jk-card-flat flex items-center justify-between gap-3 bg-[var(--field)] px-3.5 py-2.5">
-            <code className="overflow-x-auto font-mono text-sm font-bold">{r.password}</code>
+            <code dir="ltr" className="min-w-0 overflow-x-auto font-mono text-sm font-bold">{r.password}</code>
             <CopyButton text={r.password} className="shrink-0 px-2.5 py-1 text-xs" />
           </div>
         ))}

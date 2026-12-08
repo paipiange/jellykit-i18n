@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   Clock,
   Home,
@@ -40,6 +41,38 @@ export function Sidebar({
   recentCount,
 }: SidebarProps) {
   const { t } = useI18n();
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const desktopHomeRef = useRef<HTMLButtonElement>(null);
+  const drawerOpen = mobileOpen && !isDesktop;
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    const syncViewport = () => setIsDesktop(media.matches);
+    syncViewport();
+    media.addEventListener('change', syncViewport);
+    return () => media.removeEventListener('change', syncViewport);
+  }, []);
+
+  useEffect(() => {
+    if (isDesktop && mobileOpen) onCloseMobile();
+  }, [isDesktop, mobileOpen, onCloseMobile]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!drawerOpen || !dialog) return;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialog.showModal();
+
+    return () => {
+      dialog.close();
+      if (trigger?.isConnected && trigger.getClientRects().length > 0) {
+        trigger.focus({ preventScroll: true });
+      } else if (window.matchMedia('(min-width: 1024px)').matches) {
+        desktopHomeRef.current?.focus({ preventScroll: true });
+      }
+    };
+  }, [drawerOpen]);
 
   const categoryCounts = CATEGORIES.reduce<Record<CategoryId, number>>((acc, c) => {
     acc[c.id] = TOOLS.filter((tool) => tool.category === c.id).length;
@@ -53,186 +86,217 @@ export function Sidebar({
         ? TOOLS.find((x) => x.id === route.toolId)?.category
         : undefined;
 
-  const navItemClass = (active: boolean) =>
-    `flex w-full items-center gap-2.5 rounded-md border-2 px-2.5 py-2 text-left text-[13px] font-bold transition-colors ${
-      active
-        ? 'border-[var(--ink)] bg-[var(--surface)] shadow-[var(--sh-sm)] text-[var(--ink)]'
-        : 'border-transparent text-[var(--ink-2)] hover:border-[var(--ink)] hover:bg-[var(--hover)]'
-    }`;
+  const renderBody = (isMobile: boolean) => {
+    const compact = collapsed && !isMobile;
+    const navItemClass = `jk-nav-item text-start ${compact ? 'justify-center' : ''}`;
 
-  const renderBody = (isMobile: boolean) => (
-    <div className="flex h-full flex-col">
-      <div className="flex h-[var(--header-height)] shrink-0 items-center border-b-2 border-[var(--ink)] px-3.5">
-        <button
-          type="button"
-          onClick={() => {
-            onNavigate({ type: 'home' });
-            if (isMobile) onCloseMobile();
-          }}
-          className="flex items-center gap-2.5 overflow-hidden text-left"
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <div
+          className={`flex shrink-0 items-center border-b border-[var(--line-soft)] ${
+            compact ? 'flex-col gap-1 px-2.5 py-3' : 'min-h-[var(--header-height)] gap-2 px-3.5 py-2'
+          }`}
         >
-          <BrandMark size={26} />
-          {(!collapsed || isMobile) && (
-            <span className="truncate text-[17px] leading-none font-black tracking-[-0.04em] uppercase">
-              Jellykit
-            </span>
-          )}
-        </button>
-
-        <div className="ml-auto">
-          {isMobile ? (
-            <button
-              type="button"
-              onClick={onCloseMobile}
-              aria-label={t.nav.closeMenu}
-              className="flex size-8 items-center justify-center rounded-md border-2 border-transparent hover:border-[var(--ink)]"
-            >
-              <X className="size-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
-              className="flex size-8 items-center justify-center rounded-md border-2 border-transparent hover:border-[var(--ink)]"
-            >
-              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
-            </button>
-          )}
-        </div>
-      </div>
-
-      <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 py-3.5">
-        <div className="space-y-1">
           <button
+            ref={isMobile ? undefined : desktopHomeRef}
             type="button"
+            aria-label={t.nav.home}
             onClick={() => {
               onNavigate({ type: 'home' });
               if (isMobile) onCloseMobile();
             }}
-            className={navItemClass(route.type === 'home')}
-            title={t.nav.home}
+            className={compact ? 'jk-icon-btn' : 'flex min-h-11 min-w-0 items-center gap-2.5 text-start text-[var(--ink)]'}
           >
-            <Home className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.home}</span>
-                <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{TOOLS.length}</span>
-              </>
+            <BrandMark size={28} />
+            {!compact && (
+              <span className="text-[17px] leading-tight font-black tracking-[-0.04em] uppercase">
+                Jellykit
+              </span>
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ type: 'favorites' });
-              if (isMobile) onCloseMobile();
-            }}
-            className={navItemClass(route.type === 'favorites')}
-            title={t.nav.favorites}
-          >
-            <Star className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.favorites}</span>
-                {favoritesCount > 0 && (
-                  <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{favoritesCount}</span>
+          <div className={compact ? 'shrink-0' : 'ms-auto shrink-0'}>
+            {isMobile ? (
+              <button
+                type="button"
+                onClick={onCloseMobile}
+                aria-label={t.nav.closeMenu}
+                title={t.nav.closeMenu}
+                className="jk-icon-btn"
+              >
+                <X aria-hidden="true" className="size-5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+                title={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+                aria-expanded={!collapsed}
+                className="jk-icon-btn"
+              >
+                {collapsed ? (
+                  <PanelLeftOpen aria-hidden="true" className="jk-directional size-5" />
+                ) : (
+                  <PanelLeftClose aria-hidden="true" className="jk-directional size-5" />
                 )}
-              </>
+              </button>
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate({ type: 'recent' });
-              if (isMobile) onCloseMobile();
-            }}
-            className={navItemClass(route.type === 'recent')}
-            title={t.nav.recent}
-          >
-            <Clock className="size-4 shrink-0" />
-            {(!collapsed || isMobile) && (
-              <>
-                <span className="truncate">{t.nav.recent}</span>
-                {recentCount > 0 && (
-                  <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">{recentCount}</span>
-                )}
-              </>
-            )}
-          </button>
+          </div>
         </div>
 
-        <div>
-          {(!collapsed || isMobile) && (
-            <div className="jk-label mb-2 px-2.5">{t.nav.categories}</div>
-          )}
+        <nav aria-label={t.nav.allTools} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-2.5 py-3.5">
           <div className="space-y-1">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    onNavigate({ type: 'category', category: cat.id });
-                    if (isMobile) onCloseMobile();
-                  }}
-                  className={navItemClass(isActive)}
-                  title={t.categories[cat.id].name}
-                >
-                  <span
-                    className="size-3 shrink-0 rounded-[3px] border border-[var(--ink)]"
-                    style={{ background: cat.colorVar }}
-                  />
-                  {(!collapsed || isMobile) && (
-                    <>
-                      <span className="truncate">{t.categories[cat.id].name}</span>
-                      <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">
-                        {categoryCounts[cat.id]}
-                      </span>
-                    </>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate({ type: 'home' });
+                if (isMobile) onCloseMobile();
+              }}
+              className={navItemClass}
+              data-active={route.type === 'home'}
+              aria-current={route.type === 'home' ? 'page' : undefined}
+              aria-label={compact ? t.nav.home : undefined}
+              title={t.nav.home}
+            >
+              <Home aria-hidden="true" className="size-4 shrink-0" />
+              {!compact && (
+                <>
+                  <span className="min-w-0 break-words">{t.nav.home}</span>
+                  <span className="ms-auto shrink-0 font-mono text-[11px] text-[var(--ink-3)] tabular-nums">{TOOLS.length}</span>
+                </>
+              )}
+            </button>
 
-      {(!collapsed || isMobile) && (
-        <div className="border-t-2 border-[var(--ink)] bg-[var(--surface-2)] px-3.5 py-2.5">
-          <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[var(--ink-2)]">
-            <span className="inline-block size-2 rounded-full bg-[var(--success)]" />
-            <span className="truncate">{t.nav.localBadge}</span>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate({ type: 'favorites' });
+                if (isMobile) onCloseMobile();
+              }}
+              className={navItemClass}
+              data-active={route.type === 'favorites'}
+              aria-current={route.type === 'favorites' ? 'page' : undefined}
+              aria-label={compact ? t.nav.favorites : undefined}
+              title={t.nav.favorites}
+            >
+              <Star aria-hidden="true" className="size-4 shrink-0" />
+              {!compact && (
+                <>
+                  <span className="min-w-0 break-words">{t.nav.favorites}</span>
+                  {favoritesCount > 0 && (
+                    <span className="ms-auto shrink-0 font-mono text-[11px] text-[var(--ink-3)] tabular-nums">{favoritesCount}</span>
+                  )}
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate({ type: 'recent' });
+                if (isMobile) onCloseMobile();
+              }}
+              className={navItemClass}
+              data-active={route.type === 'recent'}
+              aria-current={route.type === 'recent' ? 'page' : undefined}
+              aria-label={compact ? t.nav.recent : undefined}
+              title={t.nav.recent}
+            >
+              <Clock aria-hidden="true" className="size-4 shrink-0" />
+              {!compact && (
+                <>
+                  <span className="min-w-0 break-words">{t.nav.recent}</span>
+                  {recentCount > 0 && (
+                    <span className="ms-auto shrink-0 font-mono text-[11px] text-[var(--ink-3)] tabular-nums">{recentCount}</span>
+                  )}
+                </>
+              )}
+            </button>
           </div>
-        </div>
-      )}
-    </div>
-  );
+
+          <div>
+            {!compact && (
+              <div className="jk-label mb-2 px-3">{t.nav.categories}</div>
+            )}
+            <div className="space-y-1">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate({ type: 'category', category: cat.id });
+                      if (isMobile) onCloseMobile();
+                    }}
+                    className={navItemClass}
+                    data-active={isActive}
+                    aria-current={isActive ? (route.type === 'tool' ? 'location' : 'page') : undefined}
+                    aria-label={compact ? t.categories[cat.id].name : undefined}
+                    title={t.categories[cat.id].name}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="jk-cat-dot"
+                      style={{ background: cat.colorVar }}
+                    />
+                    {!compact && (
+                      <>
+                        <span className="min-w-0 break-words">{t.categories[cat.id].name}</span>
+                        <span className="ms-auto shrink-0 font-mono text-[11px] text-[var(--ink-3)] tabular-nums">
+                          {categoryCounts[cat.id]}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </nav>
+
+        {!compact && (
+          <div className="shrink-0 border-t border-[var(--line-soft)] px-3.5 py-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[var(--ink-2)]">
+              <span aria-hidden="true" className="inline-block size-2 shrink-0 rounded-full bg-[var(--success)]" />
+              <span className="min-w-0 break-words">{t.nav.localBadge}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <>
       <aside
-        aria-label="Main navigation"
-        className={`relative z-10 hidden h-full shrink-0 flex-col border-e-2 border-[var(--ink)] bg-[var(--paper-2)] transition-[width] duration-150 md:flex ${
-          collapsed ? 'w-[68px]' : 'w-[var(--sidebar-width)]'
+        className={`jk-sidebar relative z-10 hidden h-full shrink-0 flex-col text-[var(--ink)] transition-[width] duration-200 lg:flex ${
+          collapsed ? 'w-20' : 'w-[var(--sidebar-width)]'
         }`}
       >
         {renderBody(false)}
       </aside>
 
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/50"
-            onClick={onCloseMobile}
-            aria-hidden="true"
-          />
-          <aside className="relative z-10 flex h-full w-[272px] flex-col border-e-2 border-[var(--ink)] bg-[var(--paper-2)] shadow-[var(--sh-lg)]">
-            {renderBody(true)}
-          </aside>
-        </div>
+      {drawerOpen && (
+        <dialog
+          ref={dialogRef}
+          aria-label={t.nav.allTools}
+          className="jk-drawer overflow-hidden text-[var(--ink)]"
+          onCancel={(e) => {
+            e.preventDefault();
+            onCloseMobile();
+          }}
+          onClick={(e) => {
+            if (e.target !== e.currentTarget) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+              onCloseMobile();
+            }
+          }}
+        >
+          {renderBody(true)}
+        </dialog>
       )}
     </>
   );

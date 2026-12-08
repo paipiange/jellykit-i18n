@@ -33,7 +33,7 @@ export default function DiffCheckerTool() {
   const removed = lines.filter((l) => l.type === 'remove').length;
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-4">
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input
@@ -47,28 +47,28 @@ export default function DiffCheckerTool() {
           <input type="checkbox" checked={ignoreCase} onChange={(e) => setIgnoreCase(e.target.checked)} />
           <span>{pick('忽略大小写', 'Ignore case')}</span>
         </label>
-        <div className="ml-auto flex gap-2">
+        <div className="ms-auto flex flex-wrap gap-2">
           <span className="jk-badge text-[var(--success)]">+{added}</span>
           <span className="jk-badge text-[var(--danger)]">-{removed}</span>
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{pick('原文本 (Original)', 'Original')}</label>
-          <textarea rows={8} value={oldText} onChange={(e) => setOldText(e.target.value)} className="jk-textarea" />
+          <textarea aria-label={pick('原文本 (Original)', 'Original')} rows={8} value={oldText} onChange={(e) => setOldText(e.target.value)} className="jk-textarea" />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{pick('新文本 (Modified)', 'Modified')}</label>
-          <textarea rows={8} value={newText} onChange={(e) => setNewText(e.target.value)} className="jk-textarea" />
+          <textarea aria-label={pick('新文本 (Modified)', 'Modified')} rows={8} value={newText} onChange={(e) => setNewText(e.target.value)} className="jk-textarea" />
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border-2 border-[var(--ink)] bg-[var(--field)] font-mono text-xs">
+      <div dir="ltr" className="jk-panel min-w-0 w-full max-w-full overflow-x-auto bg-[var(--field)] font-mono text-xs">
         {lines.map((line, idx) => (
           <div
             key={idx}
-            className={`flex border-b border-[var(--line-soft)] px-3 py-1 whitespace-pre ${
+            className={`flex w-max min-w-full border-b border-[var(--line-soft)] px-3 py-1 whitespace-pre ${
               line.type === 'add'
                 ? 'bg-[var(--success-soft)] text-[var(--success)]'
                 : line.type === 'remove'
@@ -81,7 +81,7 @@ export default function DiffCheckerTool() {
             <span className="w-5 shrink-0 font-bold select-none">
               {line.type === 'add' ? '+' : line.type === 'remove' ? '-' : ' '}
             </span>
-            <span className="flex-1">{line.text}</span>
+            <span dir="auto" className="flex-1">{line.text}</span>
           </div>
         ))}
       </div>

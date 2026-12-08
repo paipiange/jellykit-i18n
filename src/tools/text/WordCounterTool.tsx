@@ -26,17 +26,17 @@ export default function WordCounterTool() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {cards.map((c) => (
-          <div key={c.label} className="jk-card-flat bg-[var(--paper-2)] p-3">
+          <div key={c.label} className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3">
             <div className="jk-label">{c.label}</div>
             <div className="mt-1 font-mono text-xl font-black">{c.value}</div>
           </div>
         ))}
       </div>
 
-      <div className="space-y-1.5">
+      <div className="min-w-0 space-y-1.5">
         <div className="flex items-center justify-between">
           <label className="jk-label">{t.common.input}</label>
           <button type="button" onClick={() => setText('')} className="jk-btn px-2.5 py-1 text-xs">
@@ -45,6 +45,7 @@ export default function WordCounterTool() {
         </div>
         <textarea
           rows={9}
+          aria-label={t.common.input}
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={pick('在此粘贴或输入任意文本…', 'Type or paste text here…')}
@@ -53,11 +54,11 @@ export default function WordCounterTool() {
       </div>
 
       {stats.topKeywords.length > 0 && (
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <div className="jk-label">{pick('高频词 Top 10', 'Top Keywords')}</div>
           <div className="flex flex-wrap gap-2">
             {stats.topKeywords.map((kw) => (
-              <span key={kw.word} className="jk-badge">
+              <span key={kw.word} className="jk-badge min-w-0 max-w-full whitespace-normal break-all">
                 <span>{kw.word}</span>
                 <span className="text-[var(--ink-3)]">×{kw.count}</span>
               </span>

@@ -33,8 +33,8 @@ export default function JwtDecoderTool() {
   }, [decoded]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
+    <div className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="jk-label">JWT Token</span>
         <div className="flex gap-2">
           <button type="button" onClick={() => setToken(SAMPLE_JWT)} className="jk-btn text-xs">
@@ -48,6 +48,8 @@ export default function JwtDecoderTool() {
 
       <textarea
         rows={4}
+        dir="ltr"
+        aria-label="JWT Token"
         value={token}
         onChange={(e) => setToken(e.target.value)}
         placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -55,7 +57,7 @@ export default function JwtDecoderTool() {
       />
 
       {decoded && !decoded.ok && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
           {decoded.error}
         </div>
       )}
@@ -65,9 +67,9 @@ export default function JwtDecoderTool() {
           {timeClaims.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {timeClaims.map((c) => (
-                <div key={c.key} className="jk-badge">
+                <div key={c.key} className="jk-badge max-w-full flex-wrap whitespace-normal">
                   <span className="uppercase">{c.key}:</span>
-                  <span>{c.local}</span>
+                  <span dir="ltr">{c.local}</span>
                   {c.key === 'exp' && (
                     <span className={c.expired ? 'text-[var(--danger)]' : 'text-[var(--success)]'}>
                       ({c.expired ? pick('已过期', 'Expired') : pick('有效期内', 'Active')})
@@ -79,36 +81,36 @@ export default function JwtDecoderTool() {
           )}
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="jk-label">Header</span>
                 <CopyButton
                   text={JSON.stringify(decoded.data.header, null, 2)}
                   className="px-2.5 py-1 text-xs"
                 />
               </div>
-              <pre className="jk-card-flat overflow-x-auto bg-[var(--field)] p-3 font-mono text-xs">
+              <pre dir="ltr" className="jk-panel min-w-0 max-w-full overflow-x-auto bg-[var(--field)] p-3 font-mono text-xs">
                 {JSON.stringify(decoded.data.header, null, 2)}
               </pre>
             </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="jk-label">Payload</span>
                 <CopyButton
                   text={JSON.stringify(decoded.data.payload, null, 2)}
                   className="px-2.5 py-1 text-xs"
                 />
               </div>
-              <pre className="jk-card-flat overflow-x-auto bg-[var(--field)] p-3 font-mono text-xs">
+              <pre dir="ltr" className="jk-panel min-w-0 max-w-full overflow-x-auto bg-[var(--field)] p-3 font-mono text-xs">
                 {JSON.stringify(decoded.data.payload, null, 2)}
               </pre>
             </div>
           </div>
 
           <div className="jk-card-flat bg-[var(--paper-2)] p-3 font-mono text-xs break-all">
-            <span className="jk-label mr-2">Signature:</span>
-            <span>{decoded.data.signature}</span>
+            <span className="jk-label me-2">Signature:</span>
+            <span dir="ltr" className="inline-block">{decoded.data.signature}</span>
           </div>
         </>
       )}

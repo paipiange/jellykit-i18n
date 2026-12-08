@@ -37,7 +37,7 @@ export default function Base64CodecTool() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         {(
           [
@@ -57,7 +57,7 @@ export default function Base64CodecTool() {
           </button>
         ))}
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setDirection('encode')}
@@ -80,25 +80,26 @@ export default function Base64CodecTool() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{t.common.input}</label>
           <textarea
             rows={10}
+            aria-label={t.common.input}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="jk-textarea"
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="jk-label">{t.common.output}</label>
             <CopyButton text={computed.ok ? computed.out : ''} className="px-2.5 py-1 text-xs" />
           </div>
           {computed.ok ? (
-            <textarea rows={10} readOnly value={computed.out} className="jk-textarea" />
+            <textarea aria-label={t.common.output} rows={10} readOnly value={computed.out} className="jk-textarea" />
           ) : (
-            <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+            <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
               {pick('解码失败：', 'Decode failed: ')} {computed.error}
             </div>
           )}

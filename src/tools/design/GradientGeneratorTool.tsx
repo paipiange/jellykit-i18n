@@ -28,7 +28,7 @@ export default function GradientGeneratorTool() {
   const cssCode = `background: ${gradientValue};`;
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <button
@@ -41,23 +41,23 @@ export default function GradientGeneratorTool() {
               setAngle(p.angle);
               setUseThird(true);
             }}
-            className="jk-badge cursor-pointer"
+            className="jk-btn text-xs"
           >
-            <span className="size-3 rounded-full border border-[var(--ink)]" style={{ background: p.c1 }} />
+            <span className="size-3 shrink-0 rounded-full border border-[var(--line-soft)]" style={{ background: p.c1 }} />
             <span>{p.name}</span>
           </button>
         ))}
       </div>
 
       <div
-        className="h-52 w-full rounded-xl border-2 border-[var(--ink)] shadow-[var(--sh)]"
+        className="jk-panel h-52 w-full"
         style={{ background: gradientValue }}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label className="jk-label mb-1 block">{pick('渐变类型', 'Type')}</label>
-          <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="jk-select">
+          <select aria-label={pick('渐变类型', 'Type')} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="jk-select">
             <option value="linear">Linear</option>
             <option value="radial">Radial</option>
             <option value="conic">Conic</option>
@@ -70,6 +70,7 @@ export default function GradientGeneratorTool() {
           </label>
           <input
             type="range"
+            aria-label={pick('角度', 'Angle')}
             min={0}
             max={360}
             value={angle}
@@ -79,11 +80,11 @@ export default function GradientGeneratorTool() {
           />
         </div>
 
-        <div className="flex items-end gap-2">
-          <input type="color" value={c1} onChange={(e) => setC1(e.target.value)} className="h-10 w-12 cursor-pointer rounded border-2 border-[var(--ink)]" />
-          <input type="color" value={c2} onChange={(e) => setC2(e.target.value)} className="h-10 w-12 cursor-pointer rounded border-2 border-[var(--ink)]" />
+        <div className="flex flex-wrap items-end gap-2">
+          <input type="color" aria-label={pick('色标 1', 'Color Stop 1')} value={c1} onChange={(e) => setC1(e.target.value)} className="jk-color-input w-12 shrink-0" />
+          <input type="color" aria-label={pick('色标 2', 'Color Stop 2')} value={c2} onChange={(e) => setC2(e.target.value)} className="jk-color-input w-12 shrink-0" />
           {useThird && (
-            <input type="color" value={c3} onChange={(e) => setC3(e.target.value)} className="h-10 w-12 cursor-pointer rounded border-2 border-[var(--ink)]" />
+            <input type="color" aria-label={pick('色标 3', 'Color Stop 3')} value={c3} onChange={(e) => setC3(e.target.value)} className="jk-color-input w-12 shrink-0" />
           )}
         </div>
 
@@ -96,7 +97,7 @@ export default function GradientGeneratorTool() {
       </div>
 
       <div className="jk-card-flat flex items-center justify-between gap-3 bg-[var(--field)] p-3 font-mono text-xs">
-        <code className="overflow-x-auto">{cssCode}</code>
+        <code dir="ltr" className="min-w-0 overflow-x-auto">{cssCode}</code>
         <CopyButton text={cssCode} className="shrink-0 px-3 py-1.5 text-xs" />
       </div>
     </div>

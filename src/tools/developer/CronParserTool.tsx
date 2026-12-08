@@ -25,17 +25,17 @@ export default function CronParserTool() {
   }, [expr, locale]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <button
             key={p.expr}
             type="button"
             onClick={() => setExpr(p.expr)}
-            className="jk-badge cursor-pointer hover:bg-[var(--yellow)] hover:text-[#111]"
+            className="jk-btn flex-wrap text-xs"
           >
             <span>{pick(p.zh, p.en)}</span>
-            <code className="opacity-75">{p.expr}</code>
+            <code dir="ltr" className="opacity-75">{p.expr}</code>
           </button>
         ))}
       </div>
@@ -46,6 +46,8 @@ export default function CronParserTool() {
         </label>
         <input
           type="text"
+          dir="ltr"
+          aria-label={pick('5 段 Cron 表达式（分 时 日 月 周）', '5-Field Cron Expression (min hour dom month dow)')}
           value={expr}
           onChange={(e) => setExpr(e.target.value)}
           className="jk-input font-mono text-base font-bold"
@@ -53,23 +55,23 @@ export default function CronParserTool() {
       </div>
 
       {!analysis.ok ? (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
           {analysis.error}
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="jk-card-flat bg-[var(--paper-2)] p-4">
             <div className="jk-label">{pick('规则解读', 'Human Summary')}</div>
             <div className="mt-1 text-base font-extrabold">{analysis.summary}</div>
           </div>
 
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <div className="jk-label">{pick('未来 10 次触发时间（本地时区）', 'Next 10 Trigger Times (Local)')}</div>
             <div className="grid gap-2 sm:grid-cols-2">
               {analysis.runs.map((d, idx) => (
-                <div key={idx} className="jk-card-flat flex items-center justify-between px-3.5 py-2 font-mono text-xs">
+                <div key={idx} className="jk-card-flat flex min-w-0 flex-wrap items-center justify-between gap-2 px-3.5 py-2 font-mono text-xs">
                   <span className="font-bold text-[var(--ink-3)]">#{idx + 1}</span>
-                  <span>{d.toLocaleString(t.meta.htmlLang)}</span>
+                  <span dir="ltr">{d.toLocaleString(t.meta.htmlLang)}</span>
                 </div>
               ))}
             </div>

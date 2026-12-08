@@ -32,7 +32,7 @@ export default function UuidGeneratorTool() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         {(
           [
@@ -54,11 +54,11 @@ export default function UuidGeneratorTool() {
           </button>
         ))}
 
-        <div className="ml-auto flex flex-wrap items-center gap-3">
+        <div className="ms-auto flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-1.5 text-xs font-bold">
             <span>{pick('数量', 'Count')}</span>
             <input
-              type="number"
+              type="number" dir="ltr"
               min={1}
               max={200}
               value={count}
@@ -75,7 +75,7 @@ export default function UuidGeneratorTool() {
             <label className="flex items-center gap-1.5 text-xs font-bold">
               <span>{pick('长度', 'Size')}</span>
               <input
-                type="number"
+                type="number" dir="ltr"
                 min={6}
                 max={64}
                 value={nanoLen}
@@ -119,7 +119,7 @@ export default function UuidGeneratorTool() {
         </div>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => regen()} className="jk-btn jk-btn-primary text-xs">
           <RefreshCw className="size-3.5" />
           <span>{pick('批量生成', 'Generate')}</span>
@@ -127,7 +127,7 @@ export default function UuidGeneratorTool() {
         <CopyButton text={ids.join('\n')} label={pick('复制全部', 'Copy All')} className="text-xs" />
       </div>
 
-      <textarea rows={12} readOnly value={ids.join('\n')} className="jk-textarea" />
+      <textarea dir="ltr" aria-label={pick('生成结果', 'Generated IDs')} rows={12} readOnly value={ids.join('\n')} className="jk-textarea" />
     </div>
   );
 }

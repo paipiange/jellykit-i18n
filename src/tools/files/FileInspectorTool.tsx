@@ -39,50 +39,50 @@ export default function FileInspectorTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone
         onFiles={inspect}
         hint={pick('拖入任意文件检查魔数类型、SHA-256 摘要与前 512 字节 Hex Dump', 'Drop any file to inspect magic signature, SHA-256, and first 512 bytes hex dump')}
       />
 
       {info && (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="jk-card-flat bg-[var(--paper-2)] p-3">
+            <div className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3">
               <div className="jk-label">{pick('文件名', 'File Name')}</div>
               <div className="mt-1 truncate text-sm font-bold">{info.name}</div>
             </div>
-            <div className="jk-card-flat bg-[var(--paper-2)] p-3">
+            <div className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3">
               <div className="jk-label">{pick('大小', 'Size')}</div>
               <div className="mt-1 font-mono text-sm font-bold">
                 {formatBytes(info.size)} ({info.size.toLocaleString()} B)
               </div>
             </div>
-            <div className="jk-card-flat bg-[var(--paper-2)] p-3">
+            <div className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3">
               <div className="jk-label">{pick('魔数识别 (Magic Bytes)', 'Detected Signature')}</div>
               <div className="mt-1 text-sm font-bold">
                 {info.detected ? info.detected.label : pick('纯文本或未知二进制', 'Plain text / Unknown binary')}
               </div>
             </div>
-            <div className="jk-card-flat bg-[var(--paper-2)] p-3">
+            <div className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3">
               <div className="jk-label">{pick('声明 MIME', 'Declared MIME')}</div>
               <div className="mt-1 font-mono text-xs font-bold">{info.declaredMime}</div>
             </div>
-            <div className="jk-card-flat bg-[var(--paper-2)] p-3 sm:col-span-2">
-              <div className="flex items-center justify-between">
+            <div className="jk-card-flat min-w-0 break-words bg-[var(--paper-2)] p-3 sm:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="jk-label">SHA-256</span>
                 <CopyButton text={info.sha256} className="px-2 py-0.5 text-[11px]" />
               </div>
-              <div className="mt-1 truncate font-mono text-xs font-bold">{info.sha256}</div>
+              <div dir="ltr" className="mt-1 truncate font-mono text-xs font-bold">{info.sha256}</div>
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="jk-label">{pick('文件头十六进制视图（前 512 字节）', 'Header Hex Dump (First 512 Bytes)')}</span>
               <CopyButton text={info.hexDump} className="px-2.5 py-1 text-xs" />
             </div>
-            <pre className="jk-card-flat overflow-x-auto bg-[var(--field)] p-3.5 font-mono text-xs leading-relaxed">
+            <pre dir="ltr" className="jk-panel min-w-0 max-w-full overflow-x-auto bg-[var(--field)] p-3.5 font-mono text-xs leading-relaxed">
               {info.hexDump}
             </pre>
           </div>

@@ -42,7 +42,7 @@ export default function YamlJsonTool() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -65,19 +65,19 @@ export default function YamlJsonTool() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{mode === 'yaml2json' ? 'YAML' : 'JSON'}</label>
-          <textarea rows={13} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
+          <textarea dir="ltr" aria-label={mode === 'yaml2json' ? 'YAML' : 'JSON'} rows={13} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="jk-label">{mode === 'yaml2json' ? 'JSON' : 'YAML'}</label>
             <CopyButton text={result.ok ? result.output : ''} className="px-2.5 py-1 text-xs" />
           </div>
           {result.ok ? (
-            <textarea rows={13} readOnly value={result.output} className="jk-textarea" />
+            <textarea dir="ltr" aria-label={mode === 'yaml2json' ? 'JSON' : 'YAML'} rows={13} readOnly value={result.output} className="jk-textarea" />
           ) : (
-            <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+            <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
               {result.error}
             </div>
           )}

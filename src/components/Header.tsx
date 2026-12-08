@@ -13,26 +13,23 @@ interface HeaderProps {
   onOpenMobileMenu: () => void;
 }
 
-export function Header({
-  title,
-  theme,
-  onToggleTheme,
-  onOpenSearch,
-  onOpenMobileMenu,
-}: HeaderProps) {
+export function Header({ title, theme, onToggleTheme, onOpenSearch, onOpenMobileMenu }: HeaderProps) {
   const { locale, t, setLocale } = useI18n();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement>(null);
+  const langTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!langMenuOpen) return;
+    langMenuRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
     const handlePointerDown = (e: MouseEvent) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
-        setLangMenuOpen(false);
-      }
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) setLangMenuOpen(false);
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLangMenuOpen(false);
+      if (e.key === 'Escape') {
+        setLangMenuOpen(false);
+        langTriggerRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
@@ -43,77 +40,58 @@ export function Header({
   }, [langMenuOpen]);
 
   return (
-    <header className="flex h-[var(--header-height)] shrink-0 items-center gap-2.5 border-b-2 border-[var(--ink)] bg-[var(--paper-2)] px-4">
-      <button
-        type="button"
-        onClick={onOpenMobileMenu}
-        aria-label={t.nav.openMenu}
-        className="flex size-9 items-center justify-center rounded-md border-2 border-[var(--ink)] bg-[var(--surface)] shadow-[var(--sh-sm)] md:hidden"
-      >
-        <Menu className="size-4" />
+    <header className="jk-header">
+      <button type="button" onClick={onOpenMobileMenu} aria-label={t.nav.openMenu} className="jk-icon-btn lg:hidden">
+        <Menu className="size-5" aria-hidden="true" />
       </button>
-
-      <div className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-black tracking-tight">{title}</span>
-      </div>
-
-      <button
-        type="button"
-        onClick={onOpenSearch}
-        className="flex h-9 w-36 items-center gap-2 rounded-md border-2 border-[var(--ink)] bg-[var(--field)] px-3 text-xs font-medium text-[var(--ink-3)] shadow-[var(--sh-sm)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:w-60 lg:w-76"
-      >
-        <Search className="size-3.5 shrink-0 text-[var(--ink)]" />
+      <div className="jk-header-title"><span className="block truncate" title={title}>{title}</span></div>
+      <button type="button" onClick={onOpenSearch} className="jk-header-search" aria-label={t.search.title} aria-haspopup="dialog">
+        <Search className="size-4" aria-hidden="true" />
         <span className="truncate">{t.nav.searchPlaceholder}</span>
-        <kbd className="ms-auto hidden rounded border border-[var(--ink)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)] sm:inline-block">
-          {t.nav.searchShortcut}
-        </kbd>
+        <kbd className="jk-kbd ms-auto hidden xl:inline-block" aria-hidden="true">{t.nav.searchShortcut}</kbd>
       </button>
-
-      <div ref={langMenuRef} className="relative">
+      <div ref={langMenuRef} className="relative shrink-0" onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setLangMenuOpen(false);
+      }}>
         <button
+          ref={langTriggerRef}
           type="button"
           onClick={() => setLangMenuOpen((open) => !open)}
           aria-label={t.nav.switchLanguage}
           aria-haspopup="menu"
           aria-expanded={langMenuOpen}
           title={t.nav.switchLanguage}
-          className="jk-btn h-9 gap-1.5 px-2.5 text-xs"
+          className="jk-btn gap-1.5 border-transparent bg-transparent px-2.5 shadow-none"
         >
-          <Languages className="size-4 shrink-0" />
+          <Languages className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">{t.meta.label}</span>
           <span className="sm:hidden">{t.meta.shortLabel}</span>
-          <ChevronDown className="size-3.5 shrink-0 opacity-75" />
+          <ChevronDown className="size-3.5 opacity-70" aria-hidden="true" />
         </button>
-
         {langMenuOpen && (
           <div
             role="menu"
             aria-label={t.nav.switchLanguage}
-            className="jk-card absolute end-0 z-50 mt-2 w-48 overflow-hidden p-1.5"
+            className="jk-card jk-menu absolute end-0 z-50 mt-2 w-52"
+            onKeyDown={(e) => {
+              const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]'));
+              const current = items.indexOf(document.activeElement as HTMLButtonElement);
+              const next = e.key === 'ArrowDown' ? (current + 1) % items.length
+                : e.key === 'ArrowUp' ? (current - 1 + items.length) % items.length
+                  : e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : -1;
+              if (next >= 0) { e.preventDefault(); items[next]?.focus(); }
+            }}
           >
             {SUPPORTED_LOCALES.map((code) => {
               const item = LOCALES[code];
               const active = code === locale;
               return (
-                <button
-                  key={code}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={active}
-                  onClick={() => {
-                    setLocale(code);
-                    setLangMenuOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between gap-2 rounded-md border-2 px-2.5 py-1.5 text-start text-xs font-bold transition-colors ${
-                    active
-                      ? 'border-[var(--ink)] bg-[var(--yellow)] text-[#111111]'
-                      : 'border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--hover)]'
-                  }`}
-                >
-                  <span>{item.meta.label}</span>
-                  <span className="flex items-center gap-1 font-mono text-[10px] opacity-75">
-                    <span>{code.toUpperCase()}</span>
-                    {active && <Check className="size-3.5" />}
+                <button key={code} type="button" role="menuitemradio" aria-checked={active} className="jk-menu-item"
+                  onClick={() => { setLocale(code); setLangMenuOpen(false); langTriggerRef.current?.focus(); }}>
+                  <span lang={item.meta.htmlLang}>{item.meta.label}</span>
+                  <span className="flex items-center gap-2 text-[11px]">
+                    <span dir="ltr">{code.toUpperCase()}</span>
+                    {active && <Check className="size-3.5" aria-hidden="true" />}
                   </span>
                 </button>
               );
@@ -121,26 +99,11 @@ export function Header({
           </div>
         )}
       </div>
-
-      <a
-        href={GITHUB_REPO_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t.nav.githubRepo}
-        title={t.nav.githubRepo}
-        className="jk-btn size-9 p-0"
-      >
-        <Github className="size-4" />
+      <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.githubRepo} title={t.nav.githubRepo} className="jk-icon-btn">
+        <Github className="size-[18px]" aria-hidden="true" />
       </a>
-
-      <button
-        type="button"
-        onClick={onToggleTheme}
-        aria-label={t.nav.toggleTheme}
-        title={t.nav.toggleTheme}
-        className="jk-btn size-9 p-0"
-      >
-        {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      <button type="button" onClick={onToggleTheme} aria-label={t.nav.toggleTheme} title={t.nav.toggleTheme} className="jk-icon-btn" aria-pressed={theme === 'dark'}>
+        {theme === 'dark' ? <Sun className="size-[18px]" aria-hidden="true" /> : <Moon className="size-[18px]" aria-hidden="true" />}
       </button>
     </header>
   );

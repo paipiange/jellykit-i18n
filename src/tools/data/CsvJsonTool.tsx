@@ -39,7 +39,7 @@ export default function CsvJsonTool() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -60,7 +60,7 @@ export default function CsvJsonTool() {
           <span>{t.common.swap}</span>
         </button>
 
-        <select value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="jk-select w-auto text-xs">
+        <select aria-label={pick('分隔符', 'Delimiter')} value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="jk-select w-auto text-xs">
           <option value=",">{pick('逗号 (,)', 'Comma (,)')}</option>
           <option value=";">{pick('分号 (;)', 'Semicolon (;)')}</option>
           <option value={'\t'}>{pick('制表符 (Tab)', 'Tab (\\t)')}</option>
@@ -75,13 +75,13 @@ export default function CsvJsonTool() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{mode === 'csv2json' ? 'CSV' : 'JSON'}</label>
-          <textarea rows={13} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
+          <textarea dir="ltr" aria-label={mode === 'csv2json' ? 'CSV' : 'JSON'} rows={13} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="jk-label">{mode === 'csv2json' ? 'JSON' : 'CSV'}</label>
             <div className="flex gap-2">
               <CopyButton text={result.ok ? result.output : ''} className="px-2.5 py-1 text-xs" />
@@ -99,9 +99,9 @@ export default function CsvJsonTool() {
             </div>
           </div>
           {result.ok ? (
-            <textarea rows={13} readOnly value={result.output} className="jk-textarea" />
+            <textarea dir="ltr" aria-label={mode === 'csv2json' ? 'JSON' : 'CSV'} rows={13} readOnly value={result.output} className="jk-textarea" />
           ) : (
-            <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+            <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
               {result.error}
             </div>
           )}

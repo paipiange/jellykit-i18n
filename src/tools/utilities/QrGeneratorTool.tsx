@@ -56,12 +56,13 @@ export default function QrGeneratorTool() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <div className="space-y-4">
+    <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+      <div className="min-w-0 space-y-4">
         <div>
           <label className="jk-label mb-1.5 block">{pick('二维码内容（网址 / 文本 / Wi-Fi）', 'Content (URL / Text / Wi-Fi)')}</label>
           <textarea
             rows={4}
+            aria-label={pick('二维码内容（网址 / 文本 / Wi-Fi）', 'Content (URL / Text / Wi-Fi)')}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             className="jk-textarea"
@@ -70,7 +71,7 @@ export default function QrGeneratorTool() {
             <button
               type="button"
               onClick={() => setContent('WIFI:T:WPA;S:MyWiFi;P:MyPassword;;')}
-              className="jk-badge cursor-pointer"
+              className="jk-btn text-xs"
             >
               {pick('填入 Wi-Fi 模板', 'Wi-Fi Template')}
             </button>
@@ -80,7 +81,7 @@ export default function QrGeneratorTool() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="jk-label mb-1 block">{pick('容错等级', 'Error Correction')}</label>
-            <select value={ecLevel} onChange={(e) => setEcLevel(e.target.value as typeof ecLevel)} className="jk-select">
+            <select aria-label={pick('容错等级', 'Error Correction')} value={ecLevel} onChange={(e) => setEcLevel(e.target.value as typeof ecLevel)} className="jk-select">
               <option value="L">L (7%)</option>
               <option value="M">M (15%)</option>
               <option value="Q">Q (25%)</option>
@@ -89,7 +90,7 @@ export default function QrGeneratorTool() {
           </div>
           <div>
             <label className="jk-label mb-1 block">{pick('PNG 尺寸 (px)', 'PNG Size (px)')}</label>
-            <select value={size} onChange={(e) => setSize(Number(e.target.value))} className="jk-select">
+            <select dir="ltr" aria-label={pick('PNG 尺寸 (px)', 'PNG Size (px)')} value={size} onChange={(e) => setSize(Number(e.target.value))} className="jk-select">
               <option value={256}>256 px</option>
               <option value={320}>320 px</option>
               <option value={512}>512 px</option>
@@ -98,24 +99,24 @@ export default function QrGeneratorTool() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-2 text-xs font-bold">
-            <input type="color" value={fgColor} onChange={(e) => setFgColor(e.target.value)} className="h-9 w-11 rounded border-2 border-[var(--ink)]" />
+            <input type="color" value={fgColor} onChange={(e) => setFgColor(e.target.value)} className="jk-color-input w-11 shrink-0" />
             <span>{pick('前景色', 'Foreground')}</span>
           </label>
           <label className="flex items-center gap-2 text-xs font-bold">
-            <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="h-9 w-11 rounded border-2 border-[var(--ink)]" />
+            <input type="color" value={bgColor} onChange={(e) => setBgColor(e.target.value)} className="jk-color-input w-11 shrink-0" />
             <span>{pick('背景色', 'Background')}</span>
           </label>
         </div>
       </div>
 
-      <div className="jk-card-flat flex flex-col items-center justify-center gap-4 bg-[var(--paper-2)] p-6">
+      <div className="jk-panel flex min-w-0 flex-col items-center justify-center gap-4 bg-[var(--paper-2)] p-6">
         {pngUrl && (
           <img
             src={pngUrl}
             alt="QR Code"
-            className="size-60 rounded-lg border-2 border-[var(--ink)] bg-white p-2 shadow-[var(--sh-sm)]"
+            className="jk-media h-auto w-60 max-w-full bg-white p-2"
           />
         )}
         <div className="flex flex-wrap gap-2">

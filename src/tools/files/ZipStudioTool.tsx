@@ -72,8 +72,8 @@ export default function ZipStudioTool() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2">
+    <div className="min-w-0 space-y-4">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setTab('inspect')}
@@ -91,17 +91,17 @@ export default function ZipStudioTool() {
       </div>
 
       {error && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-xs font-bold text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">
           {error}
         </div>
       )}
 
       {tab === 'inspect' ? (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <FileDropZone accept=".zip,application/zip" onFiles={inspectZip} />
           {entries.length > 0 && (
-            <div className="space-y-2">
-              <div className="jk-label">
+            <div className="min-w-0 space-y-2">
+              <div className="jk-label break-all">
                 {zipName} — {entries.filter((e) => !e.dir).length} {pick('个文件', 'files')}
               </div>
               <div className="max-h-96 space-y-1.5 overflow-y-auto">
@@ -112,7 +112,7 @@ export default function ZipStudioTool() {
                         {entry.dir ? '📁 ' : '📄 '}
                         {entry.name}
                       </div>
-                      <div className="font-mono text-[10px] text-[var(--ink-3)]">
+                      <div dir="ltr" className="font-mono text-[10px] text-[var(--ink-3)]">
                         {entry.date.toLocaleString()}
                       </div>
                     </div>
@@ -133,11 +133,11 @@ export default function ZipStudioTool() {
           )}
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <FileDropZone multiple onFiles={(f) => setPackFiles((prev) => [...prev, ...f])} />
           {packFiles.length > 0 && (
-            <div className="space-y-3">
-              <div className="space-y-1.5">
+            <div className="min-w-0 space-y-3">
+              <div className="min-w-0 space-y-1.5">
                 {packFiles.map((f, idx) => (
                   <div key={`${f.name}-${idx}`} className="jk-card-flat flex items-center justify-between px-3 py-2">
                     <span className="truncate text-xs font-bold">
@@ -146,7 +146,8 @@ export default function ZipStudioTool() {
                     <button
                       type="button"
                       onClick={() => setPackFiles((prev) => prev.filter((_, i) => i !== idx))}
-                      className="jk-btn p-1"
+                      aria-label={pick('移除文件', 'Remove File')}
+                      className="jk-btn min-w-11 shrink-0 p-1"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
@@ -156,6 +157,7 @@ export default function ZipStudioTool() {
               <div className="flex flex-wrap items-center gap-3">
                 <input
                   type="text"
+                  aria-label={pick('压缩包名称', 'Archive Name')}
                   value={archiveName}
                   onChange={(e) => setArchiveName(e.target.value)}
                   className="jk-input max-w-xs font-mono text-xs"

@@ -77,11 +77,11 @@ export default function ImagesToPdfTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="jk-label mb-1 block">{pick('页面模式', 'Page Layout')}</label>
-          <select value={pageMode} onChange={(e) => setPageMode(e.target.value as 'fit' | 'a4')} className="jk-select">
+          <select aria-label={pick('页面模式', 'Page Layout')} value={pageMode} onChange={(e) => setPageMode(e.target.value as 'fit' | 'a4')} className="jk-select">
             <option value="a4">{pick('A4 居中自适应', 'A4 Centered Fit')}</option>
             <option value="fit">{pick('按原图分辨率', 'Original Image Size')}</option>
           </select>
@@ -92,6 +92,8 @@ export default function ImagesToPdfTool() {
             type="number"
             min={0}
             max={120}
+            dir="ltr"
+            aria-label={pick('A4 页边距 (pt)', 'A4 Margin (pt)')}
             value={margin}
             disabled={pageMode === 'fit'}
             onChange={(e) => setMargin(Math.max(0, Number(e.target.value) || 0))}
@@ -102,21 +104,22 @@ export default function ImagesToPdfTool() {
 
       <FileDropZone accept="image/*" multiple onFiles={addFiles} />
 
-      {error && <div className="text-xs font-bold text-[var(--danger)]">{error}</div>}
+      {error && <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">{error}</div>}
 
       {files.length > 0 && (
-        <div className="space-y-2.5">
+        <div className="min-w-0 space-y-2.5">
           {files.map((f, idx) => (
-            <div key={`${f.name}-${idx}`} className="jk-card-flat flex items-center justify-between px-3.5 py-2">
-              <div className="min-w-0">
-                <span className="mr-2 font-mono text-xs font-bold">#{idx + 1}</span>
-                <span className="truncate text-sm font-bold">{f.name}</span>
-                <span className="ml-2 font-mono text-xs text-[var(--ink-3)]">{formatBytes(f.size)}</span>
+            <div key={`${f.name}-${idx}`} className="jk-card-flat flex min-w-0 items-center justify-between gap-2 px-3.5 py-2">
+              <div className="min-w-0 flex-1 break-words">
+                <span dir="ltr" className="me-2 inline-block font-mono text-xs font-bold">#{idx + 1}</span>
+                <span className="text-sm font-bold">{f.name}</span>
+                <span dir="ltr" className="ms-2 inline-block font-mono text-xs text-[var(--ink-3)]">{formatBytes(f.size)}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
-                className="jk-btn p-1.5"
+                aria-label={pick('移除文件', 'Remove File')}
+                className="jk-btn min-w-11 shrink-0 p-1.5"
               >
                 <Trash2 className="size-3.5" />
               </button>

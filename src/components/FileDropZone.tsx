@@ -41,10 +41,11 @@ export function FileDropZone({ accept, multiple = false, onFiles, hint }: FileDr
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
-      className="jk-dropzone flex cursor-pointer flex-col items-center justify-center gap-2 px-6 py-10 text-center"
+      aria-label={t.common.selectFiles}
+      className="jk-dropzone flex cursor-pointer flex-col items-center justify-center gap-3 px-6 py-12 text-center"
     >
-      <div className="flex size-12 items-center justify-center rounded-lg border-2 border-[var(--ink)] bg-[var(--surface)] shadow-[var(--sh-sm)]">
-        <Upload className="size-5" />
+      <div className="jk-tool-icon mb-1 size-12">
+        <Upload className="size-5" aria-hidden="true" />
       </div>
       <p className="text-[15px] font-bold">{t.common.dropFilesHere}</p>
       <p className="text-xs text-[var(--ink-3)]">{hint ?? t.common.orClickToSelect}</p>

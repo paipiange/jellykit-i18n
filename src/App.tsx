@@ -84,6 +84,14 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const routeKey = serializeRoute(route);
+
+  useEffect(() => {
+    const main = document.getElementById('main');
+    main?.scrollTo({ top: 0 });
+    main?.focus({ preventScroll: true });
+  }, [routeKey]);
+
   const currentTool = route.type === 'tool' ? getToolById(route.toolId) : undefined;
 
   const headerTitle =
@@ -126,7 +134,7 @@ export default function App() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
-        <main id="main" className="flex-1 overflow-y-auto">
+        <main id="main" className="min-h-0 flex-1 overflow-y-auto" tabIndex={-1}>
           {route.type === 'tool' && currentTool ? (
             <ToolShell
               tool={currentTool}

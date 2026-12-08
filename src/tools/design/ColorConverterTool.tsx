@@ -23,49 +23,51 @@ export default function ColorConverterTool() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="jk-card-flat flex items-center gap-4 p-4">
           <input
             type="color"
+            aria-label={pick('前景色 / 主色 (HEX)', 'Foreground / Primary (HEX)')}
             value={hexToRgb(hex) ? hex : '#4d6fff'}
             onChange={(e) => setHex(e.target.value)}
-            className="size-16 shrink-0 cursor-pointer rounded-md border-2 border-[var(--ink)] bg-transparent p-0.5"
+            className="jk-color-input w-16 shrink-0"
           />
-          <div className="flex-1 space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <label className="jk-label">{pick('前景色 / 主色 (HEX)', 'Foreground / Primary (HEX)')}</label>
-            <input type="text" value={hex} onChange={(e) => setHex(e.target.value)} className="jk-input font-mono font-bold" />
+            <input type="text" dir="ltr" aria-label={pick('前景色 / 主色 (HEX)', 'Foreground / Primary (HEX)')} value={hex} onChange={(e) => setHex(e.target.value)} className="jk-input font-mono font-bold" />
           </div>
         </div>
 
         <div className="jk-card-flat flex items-center gap-4 p-4">
           <input
             type="color"
+            aria-label={pick('对比背景色 (HEX)', 'Background for Contrast')}
             value={hexToRgb(bgHex) ? bgHex : '#f4f0e8'}
             onChange={(e) => setBgHex(e.target.value)}
-            className="size-16 shrink-0 cursor-pointer rounded-md border-2 border-[var(--ink)] bg-transparent p-0.5"
+            className="jk-color-input w-16 shrink-0"
           />
-          <div className="flex-1 space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <label className="jk-label">{pick('对比背景色 (HEX)', 'Background for Contrast')}</label>
-            <input type="text" value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="jk-input font-mono font-bold" />
+            <input type="text" dir="ltr" aria-label={pick('对比背景色 (HEX)', 'Background for Contrast')} value={bgHex} onChange={(e) => setBgHex(e.target.value)} className="jk-input font-mono font-bold" />
           </div>
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {formats.map((f) => (
-          <div key={f.label} className="jk-card-flat flex items-center justify-between p-3">
-            <div>
+          <div key={f.label} className="jk-card-flat flex min-w-0 flex-wrap items-center justify-between gap-2 p-3">
+            <div className="min-w-0">
               <div className="jk-label">{f.label}</div>
-              <div className="mt-0.5 font-mono text-sm font-bold">{f.value}</div>
+              <div dir="ltr" className="mt-0.5 break-words font-mono text-sm font-bold">{f.value}</div>
             </div>
-            <CopyButton text={f.value} className="px-2.5 py-1 text-xs" />
+            <CopyButton text={f.value} className="shrink-0 px-2.5 py-1 text-xs" />
           </div>
         ))}
       </div>
 
       <div
-        className="jk-card-flat flex flex-wrap items-center justify-between gap-4 p-5"
+        className="jk-panel flex min-w-0 flex-wrap items-center justify-between gap-4 break-words p-5"
         style={{ background: bgHex, color: hex }}
       >
         <div>
@@ -86,7 +88,7 @@ export default function ColorConverterTool() {
       </div>
 
       {shades.length > 0 && (
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <div className="jk-label">{pick('同色系明暗色阶（点击选用）', 'Tonal Shades (Click to pick)')}</div>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
             {shades.map((s) => (
@@ -94,10 +96,10 @@ export default function ColorConverterTool() {
                 key={s}
                 type="button"
                 onClick={() => setHex(s)}
-                className="flex flex-col items-center gap-1 rounded-md border-2 border-[var(--ink)] p-1.5"
+                className="jk-media flex min-h-11 min-w-0 flex-col items-center gap-1 p-1.5"
               >
-                <span className="h-10 w-full rounded-sm border border-[var(--ink)]" style={{ background: s }} />
-                <span className="font-mono text-[10px] font-bold">{s}</span>
+                <span className="jk-media h-10 w-full" style={{ background: s }} />
+                <span dir="ltr" className="font-mono text-[10px] font-bold">{s}</span>
               </button>
             ))}
           </div>

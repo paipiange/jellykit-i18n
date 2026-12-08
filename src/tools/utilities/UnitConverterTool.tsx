@@ -74,7 +74,7 @@ export default function UnitConverterTool() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap gap-2">
         {tabs.map(([id, zh, en]) => (
           <button
@@ -96,6 +96,8 @@ export default function UnitConverterTool() {
           <label className="jk-label mb-1 block">{pick('输入数值', 'Value')}</label>
           <input
             type="number"
+            dir="ltr"
+            aria-label={pick('输入数值', 'Value')}
             value={valueStr}
             onChange={(e) => setValueStr(e.target.value)}
             className="jk-input font-mono text-base font-bold"
@@ -103,7 +105,7 @@ export default function UnitConverterTool() {
         </div>
         <div>
           <label className="jk-label mb-1 block">{pick('来源单位', 'Source Unit')}</label>
-          <select value={activeFrom.id} onChange={(e) => setFromId(e.target.value)} className="jk-select">
+          <select aria-label={pick('来源单位', 'Source Unit')} value={activeFrom.id} onChange={(e) => setFromId(e.target.value)} className="jk-select">
             {units.map((u) => (
               <option key={u.id} value={u.id}>
                 {pick(u.labelZh, u.labelEn)}
@@ -120,7 +122,7 @@ export default function UnitConverterTool() {
             <div key={u.id} className="jk-card-flat flex items-center justify-between gap-2 p-3">
               <div className="min-w-0">
                 <div className="jk-label">{pick(u.labelZh, u.labelEn)}</div>
-                <div className="mt-1 truncate font-mono text-base font-black">{out}</div>
+                <div dir="ltr" className="mt-1 truncate font-mono text-base font-black">{out}</div>
               </div>
               <CopyButton text={out === '-' ? '' : out} className="shrink-0 px-2 py-1 text-xs" />
             </div>

@@ -19,44 +19,39 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: To
   const ToolComponent = tool.component;
 
   return (
-    <div data-cat={tool.category} className="mx-auto w-full max-w-5xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
-      <div className="jk-card p-5">
+    <div data-cat={tool.category} className="jk-page jk-tool-page">
+      <div className="jk-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <span
-              className="flex size-12 shrink-0 items-center justify-center rounded-lg border-2 border-[var(--ink)] text-[#111] shadow-[var(--sh-sm)]"
-              style={{ background: cat?.colorVar ?? 'var(--yellow)' }}
-            >
-              <Icon className="size-6" />
+          <div className="flex min-w-0 flex-1 items-start gap-4">
+            <span className="jk-tool-icon size-12" style={{ background: cat?.colorVar ?? 'var(--yellow)' }}>
+              <Icon className="size-6" aria-hidden="true" />
             </span>
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="jk-badge">{t.categories[tool.category].name}</span>
-                <span className="font-mono text-[11px] font-bold text-[var(--ink-3)]">{t.nav.localBadge}</span>
+                <span className="text-xs text-[var(--ink-3)]">{t.nav.localBadge}</span>
               </div>
-              <h1 className="mt-1.5 text-xl font-black tracking-tight sm:text-2xl">
-                {meta?.title ?? tool.id}
-              </h1>
-              <p className="mt-1 text-sm text-[var(--ink-2)]">{meta?.description}</p>
+              <h1 className="jk-page-heading mt-3">{meta?.title ?? tool.id}</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-3)]">{meta?.description}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={onToggleFavorite} className="jk-btn text-xs">
+          <div className="flex w-full flex-wrap items-center justify-end gap-2 border-t border-[var(--line-soft)] pt-5">
+            <button type="button" onClick={onToggleFavorite} className="jk-btn" aria-pressed={isFavorite}>
               <Star
                 className={`size-4 ${isFavorite ? 'fill-[var(--yellow)] text-[var(--ink)]' : ''}`}
               />
               <span>{isFavorite ? t.common.removeFavorite : t.common.addFavorite}</span>
             </button>
-            <button type="button" onClick={onBackHome} className="jk-btn text-xs">
-              <ArrowLeft className="size-4" />
+            <button type="button" onClick={onBackHome} className="jk-btn">
+              <ArrowLeft className="jk-directional size-4" aria-hidden="true" />
               <span>{t.common.backHome}</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div className="jk-card p-5 sm:p-6">
+      <div className="jk-card jk-tool-body">
         <Suspense
           fallback={
             <div className="py-12 text-center font-mono text-sm text-[var(--ink-3)]">

@@ -44,7 +44,7 @@ export default function RegexTesterTool() {
   }, [pattern, flags, testText, replacement]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <button
@@ -54,7 +54,7 @@ export default function RegexTesterTool() {
               setPattern(p.pattern);
               setFlags(p.flags);
             }}
-            className="jk-badge cursor-pointer hover:bg-[var(--yellow)] hover:text-[#111]"
+            className="jk-btn text-xs"
           >
             {pick(p.labelZh, p.labelEn)}
           </button>
@@ -62,18 +62,19 @@ export default function RegexTesterTool() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-1 items-center rounded-md border-2 border-[var(--ink)] bg-[var(--field)] px-3">
+        <div dir="ltr" className="jk-field-group flex min-w-0 flex-1 basis-64 items-center bg-[var(--field)] px-3">
           <span className="font-mono text-sm font-bold text-[var(--ink-3)]">/</span>
           <input
             type="text"
             value={pattern}
             onChange={(e) => setPattern(e.target.value)}
-            className="w-full bg-transparent px-1.5 py-2 font-mono text-sm outline-none"
+            aria-label={pick('正则表达式', 'Regular Expression')}
+            className="min-h-11 min-w-0 w-full bg-transparent px-1.5 py-2 font-mono text-sm outline-none"
           />
           <span className="font-mono text-sm font-bold text-[var(--ink-3)]">/{flags}</span>
         </div>
 
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {['g', 'i', 'm', 's', 'u'].map((f) => (
             <button
               key={f}
@@ -88,45 +89,47 @@ export default function RegexTesterTool() {
       </div>
 
       {!result.ok && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 font-mono text-xs">
           {result.error}
         </div>
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{pick('测试文本', 'Test Text')}</label>
           <textarea
             rows={7}
+            aria-label={pick('测试文本', 'Test Text')}
             value={testText}
             onChange={(e) => setTestText(e.target.value)}
             className="jk-textarea"
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{pick('替换模板与预览', 'Replace Template & Preview')}</label>
           <input
             type="text"
+            aria-label={pick('替换模板与预览', 'Replace Template & Preview')}
             value={replacement}
             onChange={(e) => setReplacement(e.target.value)}
             className="jk-input font-mono"
           />
-          <textarea rows={4} readOnly value={result.ok ? result.replaced : ''} className="jk-textarea" />
+          <textarea aria-label={pick('替换预览', 'Replacement Preview')} rows={4} readOnly value={result.ok ? result.replaced : ''} className="jk-textarea" />
         </div>
       </div>
 
       {result.ok && (
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <div className="jk-label">
             {pick(`匹配结果 (${result.matches.length})`, `Matches (${result.matches.length})`)}
           </div>
           {result.matches.length === 0 ? (
             <div className="text-xs text-[var(--ink-3)]">{pick('暂无匹配项', 'No matches')}</div>
           ) : (
-            <div className="overflow-x-auto rounded-lg border-2 border-[var(--ink)]">
-              <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b-2 border-[var(--ink)] bg-[var(--paper-2)]">
+            <div className="jk-panel min-w-0 w-full max-w-full overflow-x-auto">
+              <table className="w-full text-start font-mono text-xs">
+                <thead className="border-b border-[var(--line-soft)] bg-[var(--paper-2)]">
                   <tr>
                     <th className="px-3 py-2">#</th>
                     <th className="px-3 py-2">{pick('位置', 'Index')}</th>
@@ -137,8 +140,8 @@ export default function RegexTesterTool() {
                 <tbody>
                   {result.matches.map((m, idx) => (
                     <tr key={idx} className="border-t border-[var(--line-soft)]">
-                      <td className="px-3 py-1.5">{idx + 1}</td>
-                      <td className="px-3 py-1.5">{m.index}</td>
+                      <td dir="ltr" className="px-3 py-1.5">{idx + 1}</td>
+                      <td dir="ltr" className="px-3 py-1.5">{m.index}</td>
                       <td className="px-3 py-1.5 font-bold">{m.value}</td>
                       <td className="px-3 py-1.5">{m.groups.length > 0 ? m.groups.join(' | ') : '-'}</td>
                     </tr>

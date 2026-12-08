@@ -88,11 +88,11 @@ export default function ImageConverterTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label className="jk-label mb-1.5 block">{pick('输出格式', 'Output Format')}</label>
-          <select value={format} onChange={(e) => setFormat(e.target.value as OutputMime)} className="jk-select">
+          <select aria-label={pick('输出格式', 'Output Format')} value={format} onChange={(e) => setFormat(e.target.value as OutputMime)} className="jk-select">
             <option value="image/webp">WebP (.webp)</option>
             <option value="image/jpeg">JPEG (.jpg)</option>
             <option value="image/png">PNG (.png)</option>
@@ -107,6 +107,7 @@ export default function ImageConverterTool() {
             type="range"
             min={10}
             max={100}
+            aria-label={pick('压缩质量', 'Quality')}
             value={quality}
             disabled={format === 'image/png'}
             onChange={(e) => setQuality(Number(e.target.value))}
@@ -120,6 +121,8 @@ export default function ImageConverterTool() {
             type="number"
             min={0}
             max={16000}
+            dir="ltr"
+            aria-label={pick('最大宽度 (px，0 为不限制)', 'Max Width (px, 0 = original)')}
             value={maxWidth}
             onChange={(e) => setMaxWidth(Math.max(0, Number(e.target.value) || 0))}
             className="jk-input"
@@ -136,14 +139,14 @@ export default function ImageConverterTool() {
 
       {busy && <div className="font-mono text-xs font-bold">{t.common.processing}</div>}
       {error && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-xs font-bold text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">
           {error}
         </div>
       )}
 
       {items.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="jk-label">
               {pick(`已转换 ${items.length} 张图片`, `${items.length} converted image(s)`)}
             </span>
@@ -157,11 +160,11 @@ export default function ImageConverterTool() {
             {items.map((item) => {
               const savedPct = Math.round((1 - item.blob.size / Math.max(1, item.originalSize)) * 100);
               return (
-                <div key={item.id} className="jk-card-flat flex items-center gap-3 p-3">
+                <div key={item.id} className="jk-card-flat flex min-w-0 flex-wrap items-center gap-3 p-3">
                   <img
                     src={item.previewUrl}
                     alt={item.name}
-                    className="size-16 shrink-0 rounded border-2 border-[var(--ink)] object-cover"
+                    className="jk-media size-16 shrink-0 object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-bold">{item.name}</div>

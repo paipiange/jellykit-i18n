@@ -98,7 +98,7 @@ export default function ImageCropResizeTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone accept="image/*" onFiles={loadImage} />
 
       {img && (
@@ -106,7 +106,7 @@ export default function ImageCropResizeTool() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="jk-label mb-1 block">{pick('裁剪比例', 'Aspect Ratio')}</label>
-              <select value={aspect} onChange={(e) => setAspect(e.target.value as AspectPreset)} className="jk-select">
+              <select aria-label={pick('裁剪比例', 'Aspect Ratio')} value={aspect} onChange={(e) => setAspect(e.target.value as AspectPreset)} className="jk-select">
                 <option value="original">{pick('原始比例', 'Original')}</option>
                 <option value="1:1">1:1 ({pick('正方形', 'Square')})</option>
                 <option value="16:9">16:9 ({pick('横屏', 'Widescreen')})</option>
@@ -120,6 +120,8 @@ export default function ImageCropResizeTool() {
                 type="number"
                 min={1}
                 max={8000}
+                dir="ltr"
+                aria-label={pick('宽度 (px)', 'Width (px)')}
                 value={width}
                 onChange={(e) => setWidth(Math.max(1, Number(e.target.value) || 1))}
                 className="jk-input"
@@ -131,6 +133,8 @@ export default function ImageCropResizeTool() {
                 type="number"
                 min={1}
                 max={8000}
+                dir="ltr"
+                aria-label={pick('高度 (px)', 'Height (px)')}
                 value={height}
                 onChange={(e) => setHeight(Math.max(1, Number(e.target.value) || 1))}
                 className="jk-input"
@@ -165,10 +169,10 @@ export default function ImageCropResizeTool() {
             </div>
           </div>
 
-          <div className="jk-card-flat flex flex-col items-center gap-4 bg-[var(--paper-2)] p-4">
+          <div className="jk-panel flex min-w-0 flex-col items-center gap-4 bg-[var(--paper-2)] p-4">
             <canvas
               ref={canvasRef}
-              className="max-h-[420px] max-w-full rounded border-2 border-[var(--ink)] bg-white object-contain"
+              className="jk-media max-h-[420px] max-w-full bg-white object-contain"
             />
             <button type="button" onClick={handleExport} className="jk-btn jk-btn-primary">
               <Download className="size-4" />

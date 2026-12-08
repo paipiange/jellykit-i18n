@@ -34,7 +34,7 @@ export default function TextCleanerTool() {
   }, [input, trimLines, removeEmpty, dedupe, caseInsensitive, sortMode, prefix, suffix]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-4">
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input type="checkbox" checked={trimLines} onChange={(e) => setTrimLines(e.target.checked)} />
@@ -58,7 +58,7 @@ export default function TextCleanerTool() {
           <span>{pick('去重忽略大小写', 'Case-insensitive')}</span>
         </label>
 
-        <select value={sortMode} onChange={(e) => setSortMode(e.target.value as typeof sortMode)} className="jk-select w-auto text-xs">
+        <select aria-label={pick('排序方式', 'Sort Order')} value={sortMode} onChange={(e) => setSortMode(e.target.value as typeof sortMode)} className="jk-select w-auto text-xs">
           <option value="none">{pick('保持原序', 'Keep order')}</option>
           <option value="asc">{pick('升序 A→Z', 'Sort A→Z')}</option>
           <option value="desc">{pick('降序 Z→A', 'Sort Z→A')}</option>
@@ -69,6 +69,7 @@ export default function TextCleanerTool() {
       <div className="grid gap-3 sm:grid-cols-2">
         <input
           type="text"
+          aria-label={pick('每行前缀（可选）', 'Line prefix (optional)')}
           value={prefix}
           onChange={(e) => setPrefix(e.target.value)}
           placeholder={pick('每行前缀（可选）', 'Line prefix (optional)')}
@@ -76,6 +77,7 @@ export default function TextCleanerTool() {
         />
         <input
           type="text"
+          aria-label={pick('每行后缀（可选）', 'Line suffix (optional)')}
           value={suffix}
           onChange={(e) => setSuffix(e.target.value)}
           placeholder={pick('每行后缀（可选）', 'Line suffix (optional)')}
@@ -84,18 +86,18 @@ export default function TextCleanerTool() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <label className="jk-label">{t.common.input}</label>
-          <textarea rows={11} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
+          <textarea aria-label={t.common.input} rows={11} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
         </div>
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="jk-label">
               {t.common.output} ({output ? output.split('\n').length : 0} {t.common.lines})
             </label>
             <CopyButton text={output} className="px-2.5 py-1 text-xs" />
           </div>
-          <textarea rows={11} readOnly value={output} className="jk-textarea" />
+          <textarea aria-label={t.common.output} rows={11} readOnly value={output} className="jk-textarea" />
         </div>
       </div>
     </div>

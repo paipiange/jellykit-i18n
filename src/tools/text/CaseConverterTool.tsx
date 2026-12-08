@@ -10,11 +10,12 @@ export default function CaseConverterTool() {
   const variants = useMemo(() => convertCases(input), [input]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div>
         <label className="jk-label mb-1.5 block">{pick('输入变量名或英文短语', 'Identifier or Phrase')}</label>
         <input
           type="text"
+          aria-label={pick('输入变量名或英文短语', 'Identifier or Phrase')}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           className="jk-input font-mono text-base font-bold"

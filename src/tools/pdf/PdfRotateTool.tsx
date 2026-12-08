@@ -56,18 +56,18 @@ export default function PdfRotateTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone accept="application/pdf,.pdf" onFiles={handleFile} />
 
       {file && (
         <div className="jk-card-flat space-y-4 p-4">
-          <div className="text-sm font-bold">
+          <div className="break-all text-sm font-bold">
             {file.name} ({pageCount} {pick('页', 'pages')})
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="jk-label mb-1 block">{pick('顺时针旋转角度', 'Clockwise Rotation')}</label>
-              <select value={angle} onChange={(e) => setAngle(Number(e.target.value) as 90 | 180 | 270)} className="jk-select">
+              <select dir="ltr" aria-label={pick('顺时针旋转角度', 'Clockwise Rotation')} value={angle} onChange={(e) => setAngle(Number(e.target.value) as 90 | 180 | 270)} className="jk-select">
                 <option value={90}>90°</option>
                 <option value={180}>180°</option>
                 <option value={270}>270°</option>
@@ -79,6 +79,8 @@ export default function PdfRotateTool() {
               </label>
               <input
                 type="text"
+                dir="ltr"
+                aria-label={pick('指定页码（留空旋转全部）', 'Page Range (blank = all pages)')}
                 value={rangeExpr}
                 onChange={(e) => setRangeExpr(e.target.value)}
                 placeholder={`1-${pageCount}`}
@@ -87,7 +89,7 @@ export default function PdfRotateTool() {
             </div>
           </div>
 
-          {error && <div className="text-xs font-bold text-[var(--danger)]">{error}</div>}
+          {error && <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">{error}</div>}
 
           <button type="button" onClick={rotatePdf} disabled={busy} className="jk-btn jk-btn-primary">
             <Download className="size-4" />

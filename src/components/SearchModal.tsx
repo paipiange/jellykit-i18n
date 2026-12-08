@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../tools/registry';
 import { filterTools } from '../lib/search';
@@ -14,124 +14,173 @@ export function SearchModal({ open, onClose, onSelectTool }: SearchModalProps) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const activeOptionRef = useRef<HTMLButtonElement>(null);
+  const listboxId = useId();
 
   const results = useMemo(() => filterTools(TOOLS, query).slice(0, 14), [query]);
+  const activeTool = results[activeIndex];
 
   useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
-    }
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    setQuery('');
+    setActiveIndex(0);
+    dialog.showModal();
+    inputRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      dialog.close();
+      if (trigger?.isConnected && trigger.getClientRects().length > 0) {
+        trigger.focus({ preventScroll: true });
+      }
+    };
   }, [open]);
 
   useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setActiveIndex((i) => (results.length === 0 ? 0 : (i + 1) % results.length));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setActiveIndex((i) => (results.length === 0 ? 0 : (i - 1 + results.length) % results.length));
-      } else if (e.key === 'Enter' && results[activeIndex]) {
-        e.preventDefault();
-        onSelectTool(results[activeIndex].id);
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, results, activeIndex, onClose, onSelectTool]);
+    if (open) activeOptionRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [open, activeIndex, query]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[10vh]">
-      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={t.search.title}
-        className="jk-card relative z-10 w-full max-w-2xl overflow-hidden"
-      >
-        <div className="flex items-center gap-3 border-b-2 border-[var(--ink)] bg-[var(--field)] px-4 py-3">
-          <Search className="size-4 shrink-0 text-[var(--ink-3)]" />
+    <dialog
+      ref={dialogRef}
+      aria-label={t.search.title}
+      className="jk-modal max-h-[80dvh] text-[var(--ink)]"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target !== e.currentTarget) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+          onClose();
+        }
+      }}
+    >
+      <div className="flex shrink-0 items-center gap-2 p-4">
+        <div className="jk-search-field min-w-0 flex-1">
+          <Search aria-hidden="true" className="size-4 shrink-0 text-[var(--ink-3)]" />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-label={t.search.title}
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={listboxId}
+            aria-activedescendant={activeTool ? `${listboxId}-${activeTool.id}` : undefined}
+            autoComplete="off"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setActiveIndex((i) => (results.length === 0 ? 0 : (i + 1) % results.length));
+              } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setActiveIndex((i) => (results.length === 0 ? 0 : (i - 1 + results.length) % results.length));
+              } else if (e.key === 'Enter' && activeTool) {
+                e.preventDefault();
+                onSelectTool(activeTool.id);
+                onClose();
+              }
+            }}
             placeholder={t.search.placeholder}
-            className="w-full bg-transparent text-sm font-medium outline-none"
+            className="min-w-0 flex-1 bg-transparent font-medium text-[var(--ink)] outline-none"
           />
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex size-7 items-center justify-center rounded border border-transparent hover:border-[var(--ink)]"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
-        <div className="max-h-[55vh] overflow-y-auto p-2">
-          {results.length === 0 ? (
-            <div className="py-10 text-center text-sm text-[var(--ink-3)]">{t.search.noResults}</div>
-          ) : (
-            results.map((tool, idx) => {
-              const Icon = tool.icon;
-              const cat = CATEGORIES.find((c) => c.id === tool.category);
-              const meta = t.tools[tool.id];
-              const active = idx === activeIndex;
-              return (
-                <button
-                  key={tool.id}
-                  type="button"
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onClick={() => {
-                    onSelectTool(tool.id);
-                    onClose();
-                  }}
-                  className={`flex w-full items-center gap-3 rounded-md border-2 px-3 py-2.5 text-left transition-colors ${
-                    active
-                      ? 'border-[var(--ink)] bg-[var(--surface-2)] shadow-[var(--sh-sm)]'
-                      : 'border-transparent hover:bg-[var(--hover)]'
-                  }`}
-                >
-                  <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-md border-2 border-[var(--ink)] text-[#111]"
-                    style={{ background: cat?.colorVar ?? 'var(--yellow)' }}
-                  >
-                    <Icon className="size-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-bold">{meta?.title ?? tool.id}</div>
-                    <div className="truncate text-xs text-[var(--ink-3)]">{meta?.summary}</div>
-                  </div>
-                  <span className="jk-badge shrink-0">{t.categories[tool.category].name}</span>
-                </button>
-              );
-            })
+          {query.length > 0 && (
+            <button
+              type="button"
+              aria-label={t.common.clear}
+              title={t.common.clear}
+              className="jk-icon-btn"
+              onClick={() => {
+                setQuery('');
+                setActiveIndex(0);
+                inputRef.current?.focus({ preventScroll: true });
+              }}
+            >
+              <X aria-hidden="true" className="size-4" />
+            </button>
           )}
         </div>
-
-        <div className="flex items-center justify-between border-t-2 border-[var(--ink)] bg-[var(--paper-2)] px-4 py-2 font-mono text-[11px] text-[var(--ink-3)]">
-          <div className="flex items-center gap-4">
-            <span>{t.search.navigateHint}</span>
-            <span>{t.search.openHint}</span>
-            <span>{t.search.closeHint}</span>
-          </div>
-          <span>{results.length}</span>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t.search.closeHint}
+          title={t.search.closeHint}
+          className="jk-icon-btn"
+        >
+          <X aria-hidden="true" className="size-5" />
+        </button>
       </div>
-    </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+        <div id={listboxId} role="listbox" aria-label={t.search.title} className="space-y-1">
+          {results.map((tool, idx) => {
+            const Icon = tool.icon;
+            const cat = CATEGORIES.find((c) => c.id === tool.category);
+            const meta = t.tools[tool.id];
+            const active = idx === activeIndex;
+            return (
+              <button
+                key={tool.id}
+                ref={active ? activeOptionRef : undefined}
+                id={`${listboxId}-${tool.id}`}
+                type="button"
+                role="option"
+                tabIndex={-1}
+                aria-selected={active}
+                data-active={active}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  onSelectTool(tool.id);
+                  onClose();
+                }}
+                className="jk-search-result text-start text-[var(--ink)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="jk-tool-icon size-10"
+                  style={{ background: cat?.colorVar ?? 'var(--yellow)' }}
+                >
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold break-words">{meta?.title ?? tool.id}</span>
+                  <span className="block text-xs break-words text-[var(--ink-3)]">{meta?.summary}</span>
+                </span>
+                <span className="jk-badge shrink-0">{t.categories[tool.category].name}</span>
+              </button>
+            );
+          })}
+        </div>
+        {results.length === 0 && (
+          <p role="status" className="px-4 py-10 text-center text-sm text-[var(--ink-3)]">
+            {t.search.noResults}
+          </p>
+        )}
+      </div>
+
+      <div className="jk-dialog-footer shrink-0 font-mono">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-start">
+          <span>{t.search.navigateHint}</span>
+          <span>{t.search.openHint}</span>
+          <span>{t.search.closeHint}</span>
+        </div>
+        <span className="ms-auto shrink-0 tabular-nums">{results.length}</span>
+      </div>
+    </dialog>
   );
 }

@@ -53,7 +53,7 @@ export default function HashGeneratorTool() {
     : null;
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -69,22 +69,22 @@ export default function HashGeneratorTool() {
         >
           {pick('文件校验', 'Local File')}
         </button>
-        <label className="ml-auto inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
+        <label className="ms-auto inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} />
           <span>{pick('大写十六进制', 'UPPERCASE')}</span>
         </label>
       </div>
 
       {mode === 'text' ? (
-        <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} className="jk-textarea" />
+        <textarea aria-label={pick('文本哈希', 'Text Input')} rows={4} value={text} onChange={(e) => setText(e.target.value)} className="jk-textarea" />
       ) : (
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <FileDropZone onFiles={handleFiles} />
-          {fileInfo && <div className="jk-badge">{fileInfo}</div>}
+          {fileInfo && <div className="jk-badge max-w-full whitespace-normal break-all">{fileInfo}</div>}
         </div>
       )}
 
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         {(
           [
             ['MD5', hashes.md5],
@@ -97,17 +97,19 @@ export default function HashGeneratorTool() {
           <div key={label} className="jk-card-flat flex items-center justify-between gap-3 p-3">
             <div className="min-w-0 flex-1">
               <div className="jk-label">{label}</div>
-              <div className="mt-0.5 truncate font-mono text-xs font-bold">{fmt(val)}</div>
+              <div dir="ltr" className="mt-0.5 truncate font-mono text-xs font-bold">{fmt(val)}</div>
             </div>
             <CopyButton text={fmt(val)} className="shrink-0 px-2.5 py-1 text-xs" />
           </div>
         ))}
       </div>
 
-      <div className="space-y-1.5 pt-2">
+      <div className="min-w-0 space-y-1.5 pt-2">
         <label className="jk-label">{pick('哈希一致性比对（粘贴期望校验值）', 'Verify Against Expected Checksum')}</label>
         <input
           type="text"
+          dir="ltr"
+          aria-label={pick('哈希一致性比对（粘贴期望校验值）', 'Verify Against Expected Checksum')}
           value={compareHash}
           onChange={(e) => setCompareHash(e.target.value)}
           placeholder={pick('粘贴 MD5 / SHA-256 等摘要自动比对…', 'Paste expected hash to verify…')}
@@ -116,7 +118,7 @@ export default function HashGeneratorTool() {
         {normalizedCompare && (
           <div
             className={`font-mono text-xs font-bold ${
-              matchedAlgo ? 'text-[var(--success)]' : 'text-[var(--danger)]'
+              matchedAlgo ? 'text-[var(--success)]' : 'jk-alert break-words p-3'
             }`}
           >
             {matchedAlgo

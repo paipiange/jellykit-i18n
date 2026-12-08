@@ -44,9 +44,9 @@ export default function NumberBaseTool() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       {error && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-2.5 font-mono text-xs text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-2.5 font-mono text-xs">
           {error}
         </div>
       )}
@@ -55,13 +55,15 @@ export default function NumberBaseTool() {
         {bases.map(({ base, label, prefix }) => {
           const text = displayFor(base);
           return (
-            <div key={base} className="space-y-1.5">
+            <div key={base} className="min-w-0 space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="jk-label">{label}</label>
                 <CopyButton text={prefix + text} className="px-2.5 py-1 text-xs" />
               </div>
               <input
                 type="text"
+                dir="ltr"
+                aria-label={label}
                 value={text}
                 onChange={(e) => handleChange(base, e.target.value)}
                 className="jk-input font-mono text-sm font-bold"

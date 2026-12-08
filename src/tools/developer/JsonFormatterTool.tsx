@@ -58,7 +58,7 @@ export default function JsonFormatterTool() {
   }, [parsed, mode]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setMode('pretty')} className={`jk-btn text-xs ${mode === 'pretty' ? 'jk-btn-primary' : ''}`}>
           {t.common.format}
@@ -71,6 +71,7 @@ export default function JsonFormatterTool() {
         </button>
 
         <select
+          aria-label={pick('缩进', 'Indentation')}
           value={indent}
           onChange={(e) => setIndent(e.target.value as '2' | '4' | 'tab')}
           className="jk-select w-auto text-xs"
@@ -85,7 +86,7 @@ export default function JsonFormatterTool() {
           <span>{pick('按 Key 排序', 'Sort Keys')}</span>
         </label>
 
-        <div className="ml-auto flex gap-2">
+        <div className="ms-auto flex flex-wrap gap-2">
           <button type="button" onClick={() => setInput(SAMPLE)} className="jk-btn text-xs">
             {t.common.sample}
           </button>
@@ -96,8 +97,8 @@ export default function JsonFormatterTool() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="jk-label">{t.common.input}</span>
             <span
               className={`font-mono text-xs font-bold ${
@@ -109,20 +110,22 @@ export default function JsonFormatterTool() {
           </div>
           <textarea
             rows={14}
+            dir="ltr"
+            aria-label={t.common.input}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             spellCheck={false}
             className="jk-textarea"
           />
           {!parsed.ok && (
-            <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-2.5 font-mono text-xs text-[var(--danger)]">
+            <div role="alert" className="jk-alert break-words p-2.5 font-mono text-xs">
               {parsed.error}
             </div>
           )}
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="jk-label">{t.common.output}</span>
             <div className="flex gap-2">
               <CopyButton text={output} className="px-2.5 py-1 text-xs" />
@@ -136,7 +139,7 @@ export default function JsonFormatterTool() {
               </button>
             </div>
           </div>
-          <textarea rows={14} readOnly value={output} className="jk-textarea" />
+          <textarea dir="ltr" aria-label={t.common.output} rows={14} readOnly value={output} className="jk-textarea" />
         </div>
       </div>
     </div>

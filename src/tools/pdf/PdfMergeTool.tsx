@@ -67,7 +67,7 @@ export default function PdfMergeTool() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <FileDropZone
         accept="application/pdf,.pdf"
         multiple
@@ -76,15 +76,15 @@ export default function PdfMergeTool() {
       />
 
       {error && (
-        <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 text-xs font-bold text-[var(--danger)]">
+        <div role="alert" className="jk-alert break-words p-3 text-xs font-bold">
           {error}
         </div>
       )}
 
       {items.length > 0 && (
-        <div className="space-y-2.5">
+        <div className="min-w-0 space-y-2.5">
           {items.map((item, idx) => (
-            <div key={item.id} className="jk-card-flat flex items-center gap-3 px-3.5 py-2.5">
+            <div key={item.id} className="jk-card-flat flex min-w-0 flex-wrap items-center gap-3 px-3.5 py-2.5">
               <span className="jk-badge">{idx + 1}</span>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-bold">{item.file.name}</div>
@@ -93,21 +93,23 @@ export default function PdfMergeTool() {
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
-                <button type="button" onClick={() => move(idx, -1)} disabled={idx === 0} className="jk-btn p-1.5">
+                <button type="button" aria-label={pick('上移', 'Move Up')} onClick={() => move(idx, -1)} disabled={idx === 0} className="jk-btn min-w-11 p-1.5">
                   <ArrowUp className="size-3.5" />
                 </button>
                 <button
                   type="button"
+                  aria-label={pick('下移', 'Move Down')}
                   onClick={() => move(idx, 1)}
                   disabled={idx === items.length - 1}
-                  className="jk-btn p-1.5"
+                  className="jk-btn min-w-11 p-1.5"
                 >
                   <ArrowDown className="size-3.5" />
                 </button>
                 <button
                   type="button"
+                  aria-label={pick('移除文件', 'Remove File')}
                   onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
-                  className="jk-btn p-1.5"
+                  className="jk-btn min-w-11 p-1.5"
                 >
                   <Trash2 className="size-3.5" />
                 </button>
